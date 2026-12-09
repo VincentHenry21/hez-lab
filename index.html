@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>HEZ:LAB</title>
+<script>
+/* Apply the saved theme and language before first paint so there is no flash. */
+try { var __hlst = JSON.parse(localStorage.getItem('hez_lab_settings') || '{}'); if (__hlst.theme === 'dark') document.documentElement.classList.add('dark'); if (__hlst.lang === 'my') document.documentElement.lang = 'my'; } catch (e) {}
+</script>
+<meta name="description" content="HEZ:LAB: the development studio of Thit Sar (Henry). Real working web apps, games, shops, and study tools, built mobile-first. Every project in one place.">
+<link rel="icon" type="image/png" href="hez-lab-logo-blue.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1d4ed8;
+  --blue-dark: #1e40af;
+  --blue-deep: #1e3a8a;
+  --blue-soft: #dbeafe;
+  --blue-ring: rgba(29, 78, 216, 0.22);
+  --green: #16a34a;
+  --green-dark: #15803d;
+  --green-soft: #dcfce7;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --surface-3: #e2e8f0;
+  --ink: #0f1c2e;
+  --muted: #5b6b7d;
+  --line: #e2e8f0;
+  --line-strong: #cbd5e1;
+  --shadow-sm: 0 1px 2px rgba(15, 28, 46, 0.06);
+  --shadow: 0 1px 2px rgba(15, 28, 46, 0.05), 0 1px 3px rgba(15, 28, 46, 0.05);
+  --shadow-lg: 0 12px 32px rgba(15, 28, 46, 0.14), 0 2px 8px rgba(15, 28, 46, 0.08);
+  --radius-lg: 20px;
+  --radius: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --header-h: 64px;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+  --font-head: "Space Grotesk", "Inter", system-ui, "Noto Sans Myanmar", sans-serif;
+}
+html.dark {
+  --blue: #60a5fa;
+  --blue-dark: #3b82f6;
+  --blue-deep: #93c5fd;
+  --blue-soft: rgba(29, 78, 216, 0.28);
+  --blue-ring: rgba(96, 165, 250, 0.3);
+  --green: #4ade80;
+  --green-dark: #22c55e;
+  --green-soft: rgba(22, 163, 74, 0.2);
+  --amber: #fbbf24;
+  --amber-soft: rgba(217, 119, 6, 0.22);
+  --bg: #0b1220;
+  --surface: #131c2e;
+  --surface-2: #1a2740;
+  --surface-3: #22314e;
+  --ink: #e8eef7;
+  --muted: #93a3b8;
+  --line: #1f2d47;
+  --line-strong: #2e4066;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+}
+h1, h2, h3, .display { font-family: var(--font-head); letter-spacing: -0.01em; }
+a { color: var(--blue-dark); }
+html.dark a { color: var(--blue); }
+html.dark a.btn { color: #fff; }
+html.dark a.brand { color: var(--ink); }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+input, select, textarea { font: inherit; color: inherit; }
+img, svg { display: block; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+.hidden { display: none !important; }
+
+/* ---------- Loading screen ---------- */
+#bootLoader {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+#bootLoader.boot-done { opacity: 0; visibility: hidden; pointer-events: none; }
+.boot-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; text-align: center; }
+.boot-tile {
+  width: 84px; height: 84px; border-radius: 20px; background: #fff;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+  display: grid; place-items: center; overflow: hidden;
+}
+.boot-tile img { width: 64px; height: 64px; object-fit: contain; }
+.boot-name { font-family: var(--font-head); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.boot-bar { width: 200px; }
+.track { height: 6px; border-radius: 999px; background: var(--surface-3); overflow: hidden; }
+.track > i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 999px; transition: width 0.3s ease; }
+
+/* ---------- Maintenance screen ---------- */
+.maintenance {
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+}
+.maintenance-inner { max-width: 420px; padding: 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.maintenance-tile {
+  width: 72px; height: 72px; border-radius: 18px; background: #fff;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+  display: grid; place-items: center; overflow: hidden;
+}
+.maintenance-tile img { width: 56px; height: 56px; object-fit: contain; }
+.maintenance-inner h1 { font-size: 24px; }
+.maintenance-inner p { color: var(--muted); }
+.maintenance-timer { font-family: var(--font-head); font-size: 18px; font-weight: 600; color: var(--ink) !important; }
+.maintenance-timer.checking { color: var(--muted) !important; }
+.lofi { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-sm); }
+.lofi-title { font-weight: 700; font-size: 14px; margin-bottom: 8px; text-align: left; }
+.lofi-row { display: flex; align-items: center; gap: 10px; }
+.lofi-btn {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--blue); color: #fff;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+.lofi-btn:hover { background: var(--blue-dark); }
+.lofi-btn:active { transform: scale(0.92); }
+.lofi-track { flex: 1; min-width: 0; text-align: left; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  height: var(--header-h);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 1080px; margin: 0 auto; height: 100%;
+  padding: 0 16px; display: flex; align-items: center; gap: 12px;
+}
+.brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--ink); min-width: 0; }
+.brand-tile {
+  width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px;
+  background: #fff; border: 1px solid var(--line);
+  display: grid; place-items: center; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.brand-tile img { width: 32px; height: 32px; object-fit: contain; }
+.brand-name { font-family: var(--font-head); font-weight: 700; font-size: 19px; line-height: 1.1; white-space: nowrap; }
+.brand-tag { font-size: 12px; color: var(--muted); line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.header-spacer { flex: 1; }
+.seg { display: flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.seg button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: var(--radius-md); flex-shrink: 0;
+  display: inline-grid; place-items: center;
+  border: 1px solid transparent; background: transparent; color: var(--muted);
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.icon-btn:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line); }
+.icon-btn:active { transform: scale(0.92); }
+.icon-btn svg { width: 19px; height: 19px; }
+
+/* ---------- Layout ---------- */
+.page { max-width: 1080px; margin: 0 auto; padding: 24px 16px 96px; }
+.view { display: none; }
+.view.active { display: block; animation: viewIn 0.22s ease; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.view-head { margin-bottom: 20px; }
+.view-head h1 { font-size: 26px; font-weight: 700; }
+.view-head p { color: var(--muted); margin-top: 4px; max-width: 560px; }
+.section { margin-top: 40px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.section-head h2 { font-size: 18px; font-weight: 700; }
+.hairline { height: 1px; background: var(--line); margin: 20px 0; }
+.note { color: var(--muted); font-size: 13.5px; }
+.lbl { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.field { margin-bottom: 14px; }
+.input {
+  width: 100%; padding: 11px 14px; font-size: 15px;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-md);
+}
+.input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-ring); }
+textarea.input { resize: vertical; min-height: 110px; }
+
+/* ---------- Shared components ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--blue); color: #fff;
+  font-weight: 600; font-size: 15px;
+  padding: 11px 18px; border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  text-decoration: none; white-space: nowrap;
+}
+.btn:hover { background: var(--blue-dark); }
+.btn:active { transform: scale(0.97); }
+.btn svg { width: 17px; height: 17px; flex-shrink: 0; }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.btn.ghost:hover { background: var(--surface-2); }
+.btn.small { padding: 8px 13px; font-size: 14px; }
+.btn.block { width: 100%; }
+.btn:disabled { opacity: 0.55; cursor: default; }
+.btn:disabled:active { transform: none; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  width: 100%; max-width: 520px; max-height: 86vh; overflow-y: auto;
+}
+.toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 16px 0 8px; }
+.hero-tile {
+  width: 76px; height: 76px; border-radius: 20px; background: #fff;
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+  display: grid; place-items: center; overflow: hidden; margin-bottom: 16px;
+}
+.hero-tile img { width: 58px; height: 58px; object-fit: contain; }
+.hero h1 { font-size: 34px; font-weight: 700; line-height: 1.1; }
+.hero-tag { font-size: 17px; color: var(--muted); margin-top: 8px; max-width: 560px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.hero-stats { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
+.hero-stats strong { color: var(--ink); font-family: var(--font-head); }
+
+/* ---------- Launches ---------- */
+.launch-list { display: flex; flex-direction: column; }
+.launch-item {
+  display: flex; gap: 12px; padding: 14px 4px;
+  border-bottom: 1px solid var(--line); align-items: flex-start;
+}
+.launch-item:last-child { border-bottom: 0; }
+.launch-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--blue);
+  flex-shrink: 0; margin-top: 6px; box-shadow: 0 0 0 4px var(--blue-soft);
+}
+.launch-body { flex: 1; min-width: 0; }
+.launch-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.launch-name { font-family: var(--font-head); font-weight: 700; font-size: 16px; }
+.launch-ver {
+  font-size: 12.5px; font-weight: 700; color: var(--blue-dark);
+  background: var(--blue-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+html.dark .launch-ver { color: var(--blue); }
+.launch-date { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.launch-note { color: var(--muted); margin-top: 2px; }
+
+/* ---------- About ---------- */
+.about-card { padding: 20px; }
+.about-card p { max-width: 640px; }
+.about-card p + p { margin-top: 10px; }
+
+/* ---------- Projects ---------- */
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.chip {
+  padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  background: var(--surface); color: var(--muted);
+  border: 1px solid var(--line-strong);
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+.chip:hover { background: var(--surface-2); color: var(--ink); }
+.chip:active { transform: scale(0.96); }
+.chip.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+.project-grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.project-card {
+  padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+@media (hover: hover) {
+  .project-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+}
+.project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.project-name { font-family: var(--font-head); font-size: 17px; font-weight: 700; }
+.tag {
+  font-size: 12px; font-weight: 700; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--line);
+  border-radius: 999px; padding: 3px 10px; white-space: nowrap; flex-shrink: 0;
+}
+.project-desc { color: var(--muted); flex: 1; }
+.project-foot { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.soon-badge {
+  font-size: 13px; font-weight: 700; color: var(--amber);
+  background: var(--amber-soft); border-radius: 999px; padding: 6px 12px;
+}
+.empty-state { padding: 32px 20px; text-align: center; color: var(--muted); }
+
+/* ---------- Services ---------- */
+.service-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.service-item {
+  display: flex; gap: 12px; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm);
+}
+.service-ico {
+  width: 40px; height: 40px; border-radius: var(--radius-md); flex-shrink: 0;
+  background: var(--blue-soft); color: var(--blue-dark);
+  display: grid; place-items: center;
+}
+html.dark .service-ico { color: var(--blue); }
+.service-ico svg { width: 20px; height: 20px; }
+.service-item strong { display: block; font-size: 15px; }
+.service-item span { color: var(--muted); font-size: 13.5px; }
+
+/* ---------- Support: contact + coffee ---------- */
+.donate-layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+.donate-qr-card { padding: 18px; text-align: center; }
+.donate-qr { width: 100%; max-width: 260px; margin: 0 auto; border-radius: var(--radius-md); }
+.donate-qr-line { font-weight: 700; margin-top: 12px; }
+.donate-qr-name { color: var(--muted); font-size: 14px; }
+.coffee-form-card { padding: 18px; }
+.coffee-list { margin-top: 16px; }
+.coffee-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0; border-bottom: 1px solid var(--line);
+}
+.coffee-row:last-child { border-bottom: 0; }
+.coffee-thumb { width: 44px; height: 44px; border-radius: var(--radius-sm); object-fit: cover; border: 1px solid var(--line); flex-shrink: 0; }
+.coffee-meta { flex: 1; min-width: 0; }
+.coffee-meta strong { display: block; font-size: 14.5px; }
+.coffee-meta span { color: var(--muted); font-size: 13px; }
+.donate-shot-preview { margin-top: 10px; }
+.donate-shot-preview img { max-width: 100%; max-height: 220px; border-radius: var(--radius-md); border: 1px solid var(--line); }
+.brew-cup-wrap { display: grid; place-items: center; padding: 8px 0 0; }
+.brew-cup { width: 120px; height: 110px; }
+.brew-coffee { animation: brewFill 1.6s ease forwards; }
+@keyframes brewFill { from { transform: translateY(48px); } to { transform: translateY(0); } }
+.brew-steam { opacity: 0; animation: steamUp 1.2s ease 0.3s infinite; }
+.brew-steam.s2 { animation-delay: 0.7s; }
+@keyframes steamUp { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-6px); } }
+.brew-text { text-align: center; font-weight: 600; margin-top: 8px; }
+.thanks-burst { position: relative; height: 0; }
+.thanks-burst i { position: absolute; left: 50%; top: 0; opacity: 0; animation: burstFly 0.8s ease forwards; }
+.burst-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.burst-plus { color: var(--amber); font-weight: 700; font-style: normal; }
+.burst-dot.b1 { animation-delay: 0.15s; --dx: -70px; --dy: -46px; }
+.burst-dot.b2 { animation-delay: 0.2s; --dx: 64px; --dy: -52px; background: var(--green); }
+.burst-dot.b3 { animation-delay: 0.25s; --dx: -46px; --dy: 30px; background: var(--amber); }
+.burst-dot.b4 { animation-delay: 0.3s; --dx: 52px; --dy: 26px; }
+.burst-dot.b5 { animation-delay: 0.35s; --dx: 0; --dy: -64px; background: var(--green); }
+.burst-dot.b6 { animation-delay: 0.4s; --dx: -84px; --dy: 4px; background: var(--amber); }
+.burst-plus.p1 { animation-delay: 0.2s; --dx: -58px; --dy: -60px; }
+.burst-plus.p2 { animation-delay: 0.28s; --dx: 70px; --dy: -20px; }
+.burst-plus.p3 { animation-delay: 0.32s; --dx: -70px; --dy: 44px; }
+.burst-plus.p4 { animation-delay: 0.38s; --dx: 56px; --dy: 48px; }
+@keyframes burstFly { from { opacity: 1; transform: translate(0, 0) scale(1); } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4); } }
+.thanks-check { display: grid; place-items: center; padding: 8px 0 4px; }
+.thanks-check svg { width: 80px; height: 80px; }
+.thanks-circle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: drawStroke 0.6s ease forwards, popIn 0.4s ease 0.1s; transform-origin: center; }
+.thanks-tick { stroke-dasharray: 100; stroke-dashoffset: 100; animation: drawStroke 0.45s ease 0.5s forwards; }
+@keyframes drawStroke { to { stroke-dashoffset: 0; } }
+@keyframes popIn { 0% { transform: scale(0.92); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+.thanks-title { text-align: center; font-size: 20px; margin-top: 6px; animation: riseIn 0.4s ease 0.35s both; }
+@keyframes riseIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  max-width: 1080px; margin: 0 auto; padding: 24px 16px 96px;
+  color: var(--muted); font-size: 14px;
+}
+.site-footer p { margin-top: 8px; }
+.version-line { font-weight: 600; color: var(--ink); }
+.credit-line { display: flex; align-items: center; gap: 8px; }
+.credit-tile {
+  width: 24px; height: 24px; border-radius: 7px; background: #fff;
+  border: 1px solid var(--line); display: inline-grid; place-items: center; overflow: hidden; flex-shrink: 0;
+}
+.credit-tile img { width: 18px; height: 18px; object-fit: contain; }
+.footer-links { margin-top: 14px; line-height: 2; }
+.footer-links a { text-decoration: none; font-weight: 600; }
+
+/* ---------- Patch Notes timeline ---------- */
+.pn-timeline { position: relative; margin-left: 8px; padding-left: 24px; border-left: 1px solid var(--line-strong); }
+.pn-item { position: relative; padding-bottom: 24px; }
+.pn-item:last-child { padding-bottom: 0; }
+.pn-dot {
+  position: absolute; left: -30px; top: 5px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--muted);
+}
+.pn-item.latest .pn-dot { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+.pn-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
+.pn-ver { font-family: var(--font-head); font-size: 17px; font-weight: 700; }
+.pn-latest {
+  font-size: 12px; font-weight: 700; color: #fff;
+  background: var(--blue); border-radius: 999px; padding: 2px 9px;
+}
+.pn-date { font-size: 13px; color: var(--muted); }
+.pn-bullets { list-style: none; }
+.pn-bullets li { position: relative; padding-left: 16px; margin-top: 4px; color: var(--muted); }
+.pn-bullets li::before {
+  content: ""; position: absolute; left: 0; top: 9px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+}
+
+/* ---------- Modals and terms gate ---------- */
+.wn-backdrop {
+  position: fixed; inset: 0; z-index: 150;
+  background: rgba(15, 28, 46, 0.5);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.terms-gate {
+  position: fixed; inset: 0; z-index: 160;
+  background: rgba(15, 28, 46, 0.55);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.terms-gate-card h2 { font-size: 22px; margin-bottom: 8px; }
+.terms-gate-card p { color: var(--muted); margin-top: 8px; }
+.terms-gate-card .toolbar-row { margin-top: 18px; }
+.wn-list { margin-top: 10px; }
+.wn-list li { margin: 6px 0 6px 18px; color: var(--muted); }
+.terms-body h2 { font-size: 18px; margin: 20px 0 6px; }
+.terms-body h2:first-child { margin-top: 0; }
+.terms-body p { color: var(--muted); margin-top: 6px; }
+
+/* ---------- Toast ---------- */
+#toastWrap {
+  position: fixed; left: 50%; bottom: 24px; z-index: 180;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: calc(100% - 32px); max-width: 420px; pointer-events: none;
+}
+.toast {
+  background: var(--ink); color: var(--bg);
+  padding: 11px 16px; border-radius: var(--radius-md);
+  font-size: 14px; font-weight: 600; box-shadow: var(--shadow-lg);
+  animation: toastIn 0.25s ease;
+}
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 768px) {
+  .donate-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+  .site-header .brand-tag { display: none; }
+  .brand-name { font-size: 17px; }
+  .site-header .seg button { padding: 6px 10px; }
+  .site-header .icon-btn { width: 36px; height: 36px; }
+  .hero h1 { font-size: 28px; }
+  .hero-tag { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div id="bootLoader" aria-hidden="true">
+  <div class="boot-inner">
+    <span class="boot-tile"><img src="hez-lab-logo.png" alt=""></span>
+    <p class="boot-name">HEZ:LAB</p>
+    <div class="boot-bar track"><i id="bootBarFill"></i></div>
+  </div>
+</div>
+<div id="maintenanceScreen" class="maintenance hidden" aria-hidden="true">
+  <div class="maintenance-inner">
+    <span class="maintenance-tile"><img src="hez-lab-logo.png" alt=""></span>
+    <h1 data-i18n="Under maintenance">Under maintenance</h1>
+    <p data-i18n="We’re updating HEZ:LAB. We’ll be back soon.">We're updating HEZ:LAB. We'll be back soon.</p>
+    <p class="maintenance-timer" id="maintenanceTimer">Back in about 10:00</p>
+    <div class="lofi" id="lofiPlayer">
+      <p class="lofi-title" data-i18n="Lofi while you wait">Lofi while you wait</p>
+      <div class="lofi-row">
+        <button type="button" class="lofi-btn" id="lofiPlayBtn" aria-label="Play lofi"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+        <span class="lofi-track" id="lofiTrackName">Tokyo Lofi · ZephiraMusic</span>
+        <button type="button" class="lofi-btn" id="lofiNextBtn" aria-label="Next track"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5.5v13l8-6.5z"/><path d="M19 5v14"/></svg></button>
+      </div>
+      <audio id="lofiAudio" preload="none"></audio>
+    </div>
+  </div>
+</div>
+<script>
+/* Loading screen: never sticks, hides at 2.5s even if the app script fails. */
+window.__bootStart = Date.now();
+try { var __bf = document.getElementById('bootBarFill'); if (__bf) __bf.style.width = '15%'; } catch (e) {}
+setTimeout(function () { var el = document.getElementById('bootLoader'); if (el) el.classList.add('boot-done'); }, 2500);
+</script>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#home" id="brandLink">
+      <span class="brand-tile"><img src="hez-lab-logo.png" alt="HEZ Lab logo"></span>
+      <span>
+        <span class="brand-name">HEZ:LAB</span><br>
+        <span class="brand-tag" data-i18n="Real apps, built for your phone.">Real apps, built for your phone.</span>
+      </span>
+    </a>
+    <div class="header-spacer"></div>
+    <div class="seg lang-seg" id="langSeg" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="my">MY</button>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      <svg id="themeIconSun" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <span class="hero-tile"><img src="hez-lab-logo.png" alt="HEZ Lab logo"></span>
+      <h1>HEZ:LAB</h1>
+      <p class="hero-tag" data-i18n="Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.">Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#projects" id="browseBtn" data-i18n="Browse projects">Browse projects</a>
+        <button class="btn ghost" type="button" id="heroRequestBtn" data-i18n="Request an app">Request an app</button>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="section" id="launchesSection">
+      <div class="section-head"><h2 data-i18n="New app launches">New app launches</h2></div>
+      <div class="launch-list" id="launchList"></div>
+    </div>
+
+    <div class="section" id="aboutSection">
+      <div class="section-head"><h2 data-i18n="What is HEZ Lab">What is HEZ Lab</h2></div>
+      <div class="card about-card">
+        <p data-i18n="HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.">HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.</p>
+        <p data-i18n="Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.">Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.</p>
+      </div>
+    </div>
+
+    <div class="section" id="projects">
+      <div class="section-head"><h2 data-i18n="Projects">Projects</h2><span class="note" id="projectCount"></span></div>
+      <div class="filter-row" id="filterRow" role="group" aria-label="Filter projects"></div>
+      <div class="project-grid" id="projectGrid"></div>
+    </div>
+
+    <div class="section" id="servicesSection">
+      <div class="section-head"><h2 data-i18n="Services">Services</h2></div>
+      <div class="service-list" id="serviceList"></div>
+      <div class="toolbar-row" style="margin-top: 16px;">
+        <button class="btn" type="button" id="requestBtn" data-i18n="Request an app">Request an app</button>
+      </div>
+    </div>
+
+    <div class="section" id="supportSection">
+      <div class="view-head">
+        <h1 data-i18n="Support">Support</h1>
+        <p data-i18n="Questions, or a coffee to keep HEZ:LAB free.">Questions, or a coffee to keep HEZ:LAB free.</p>
+      </div>
+      <div class="section-head"><h2 data-i18n="Contact us">Contact us</h2></div>
+      <p class="note" style="margin-bottom: 12px;" data-i18n="Ask us anything, we will get back to you.">Ask us anything, we will get back to you.</p>
+      <div class="card" style="padding: 18px;">
+        <form id="contactForm">
+          <div class="field">
+            <label class="lbl" for="contactName" data-i18n="Your name (optional)">Your name (optional)</label>
+            <input class="input" id="contactName" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="lbl" for="contactQuestion" data-i18n="Your question">Your question</label>
+            <textarea class="input" id="contactQuestion" rows="5" data-i18n-ph="Write your question here" placeholder="Write your question here" required></textarea>
+          </div>
+          <div class="toolbar-row">
+            <button class="btn" type="submit" data-i18n="Send">Send</button>
+            <a class="btn ghost" href="https://t.me/henzofflimits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span data-i18n="Message us on Telegram">Message us on Telegram</span></a>
+            <a class="btn ghost" href="mailto:hezlabdev@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg><span data-i18n="Email us">Email us</span></a>
+          </div>
+          <p class="note" style="margin-top: 14px;" data-i18n="Your question opens in Telegram. Nothing is sent from this app.">Your question opens in Telegram. Nothing is sent from this app.</p>
+          <p class="note" style="margin-top: 10px;"><span data-i18n="Email">Email</span>: <a href="mailto:hezlabdev@gmail.com">hezlabdev@gmail.com</a></p>
+        </form>
+      </div>
+
+      <div class="section-head" style="margin-top: 32px;"><h2 data-i18n="Buy the creator a cup of coffee">Buy the creator a cup of coffee</h2></div>
+      <p class="note" style="margin-bottom: 12px;" data-i18n="Help keep HEZ:LAB free with a cup of coffee.">Help keep HEZ:LAB free with a cup of coffee.</p>
+      <div class="donate-layout">
+        <div class="card donate-qr-card">
+          <img class="donate-qr" src="kbzpay-qr.jpg" alt="KBZPay QR code to buy the creator a cup of coffee">
+          <p class="donate-qr-line" data-i18n="Use KBZPay Scan to pay me">Use KBZPay Scan to pay me</p>
+          <p class="donate-qr-name">Thitsar (******2394)</p>
+        </div>
+        <div>
+          <div class="card coffee-form-card" id="coffeeFormCard">
+            <h3 data-i18n="Your coffee">Your coffee</h3>
+            <form id="coffeeForm" style="margin-top: 12px;">
+              <div class="field">
+                <label class="lbl" for="coffeeName" data-i18n="Your name (optional)">Your name (optional)</label>
+                <input class="input" id="coffeeName" type="text" autocomplete="name">
+              </div>
+              <div class="field">
+                <label class="lbl" for="coffeeAmount" data-i18n="Coffee amount (MMK, optional)">Coffee amount (MMK, optional)</label>
+                <input class="input" id="coffeeAmount" type="number" min="0" inputmode="numeric" placeholder="10000">
+              </div>
+              <div class="field">
+                <label class="lbl" for="coffeeShot" data-i18n="Payment screenshot">Payment screenshot</label>
+                <div class="toolbar-row">
+                  <button class="btn ghost" type="button" id="coffeeShotBtn" data-i18n="Choose a screenshot">Choose a screenshot</button>
+                  <span class="note" id="coffeeShotName" data-i18n="No file chosen">No file chosen</span>
+                </div>
+                <input class="hidden" id="coffeeShot" type="file" accept="image/*">
+                <div id="coffeeShotPreview" class="donate-shot-preview hidden"></div>
+              </div>
+              <div class="toolbar-row">
+                <button class="btn" type="submit" data-i18n="Buy the coffee">Buy the coffee</button>
+              </div>
+              <p class="note" style="margin-top: 14px;" data-i18n="Nothing is sent to a server. Your coffees are saved only on this device.">Nothing is sent to a server. Your coffees are saved only on this device.</p>
+            </form>
+          </div>
+          <div class="card coffee-form-card hidden" id="coffeeBrewingCard">
+            <div class="brew-cup-wrap">
+              <svg class="brew-cup" viewBox="0 0 120 110" fill="none" aria-hidden="true">
+                <defs>
+                  <clipPath id="brewClip"><path d="M25 45h70v32a16 16 0 0 1-16 16H41a16 16 0 0 1-16-16z"/></clipPath>
+                </defs>
+                <g clip-path="url(#brewClip)">
+                  <rect class="brew-coffee" x="25" y="45" width="70" height="48" fill="#8b5e34"/>
+                </g>
+                <path d="M25 45h70v32a16 16 0 0 1-16 16H41a16 16 0 0 1-16-16z" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M95 52h6a10 10 0 0 1 0 20h-6" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+                <path class="brew-steam s1" d="M45 34c0-6 6-6 6-12" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+                <path class="brew-steam s2" d="M60 34c0-6 6-6 6-12" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+                <path d="M20 100h80" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="brew-text" data-i18n="Brewing your cup of coffee...">Brewing your cup of coffee...</p>
+          </div>
+          <div class="card coffee-form-card hidden" id="coffeeThanksCard">
+            <div class="thanks-burst" aria-hidden="true">
+              <i class="burst-dot b1"></i><i class="burst-dot b2"></i><i class="burst-dot b3"></i><i class="burst-dot b4"></i><i class="burst-dot b5"></i><i class="burst-dot b6"></i>
+              <i class="burst-plus p1">+</i><i class="burst-plus p2">+</i><i class="burst-plus p3">+</i><i class="burst-plus p4">+</i>
+            </div>
+            <div class="thanks-check">
+              <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle class="thanks-circle" cx="40" cy="40" r="34" stroke="#16a34a" stroke-width="5" stroke-linecap="round" pathLength="100"/>
+                <path class="thanks-tick" d="M26 41l10 10 18-20" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+              </svg>
+            </div>
+            <h3 class="thanks-title" data-i18n="Thanks for the coffee">Thanks for the coffee</h3>
+            <p class="note" style="text-align: center;" data-i18n="Coffee saved.">Coffee saved.</p>
+            <div class="toolbar-row" style="justify-content: center; margin-top: 16px;">
+              <a class="btn" href="https://t.me/henzofflimits" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span data-i18n="Send the screenshot on Telegram">Send the screenshot on Telegram</span></a>
+              <button class="btn ghost" type="button" id="coffeeAgainBtn" data-i18n="Buy another coffee">Buy another coffee</button>
+            </div>
+          </div>
+          <div class="card coffee-form-card coffee-list" id="coffeeListCard">
+            <h3 data-i18n="Your coffees">Your coffees</h3>
+            <div id="coffeeList" style="margin-top: 8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PATCH NOTES ================= -->
+  <section class="view" id="view-patchnotes">
+    <div class="view-head">
+      <h1 data-i18n="Patch Notes">Patch Notes</h1>
+      <p data-i18n="Every version of HEZ:LAB, newest first.">Every version of HEZ:LAB, newest first.</p>
+    </div>
+    <div id="patchNotesList"></div>
+  </section>
+
+  <!-- ================= TERMS ================= -->
+  <section class="view" id="view-terms">
+    <div class="view-head">
+      <h1 data-i18n="Terms and Conditions">Terms and Conditions</h1>
+      <p data-i18n="HEZ:LAB, version 1.0, 10 December 2026.">HEZ:LAB, version 1.0, 10 December 2026.</p>
+    </div>
+    <div class="card" style="padding: 20px;">
+      <div class="terms-body" id="termsBody"></div>
+    </div>
+  </section>
+
+  <!-- ================= COOKIES ================= -->
+  <section class="view" id="view-cookies">
+    <div class="view-head">
+      <h1 data-i18n="Cookie Policy">Cookie Policy</h1>
+      <p data-i18n="HEZ:LAB, version 1.0, 10 December 2026.">HEZ:LAB, version 1.0, 10 December 2026.</p>
+    </div>
+    <div class="card" style="padding: 20px;">
+      <div class="terms-body" id="cookiesBody"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p data-i18n="HEZ:LAB runs fully in your browser. Your settings and coffees stay on your device.">HEZ:LAB runs fully in your browser. Your settings and coffees stay on your device.</p>
+  <p class="version-line" id="footerVersion" data-no-i18n></p>
+  <p class="credit-line"><span class="credit-tile"><img src="hez-lab-logo.png" alt="HEZ Lab logo"></span><span data-i18n="Developed by HEZ Lab">Developed by HEZ Lab</span></p>
+  <p class="support-line"><span data-i18n="Support">Support</span>: <a href="mailto:hezlabdev@gmail.com">hezlabdev@gmail.com</a></p>
+  <p class="footer-links">
+    <a href="#" id="whatsNewLink" data-i18n="What’s New">What's New</a> · <a href="#patchnotes" data-i18n="Patch Notes">Patch Notes</a> · <a href="#terms" data-i18n="Terms and Conditions">Terms and Conditions</a> · <a href="#cookies" data-i18n="Cookie Policy">Cookie Policy</a> · <a href="#support" data-i18n="Support">Support</a> · <a href="https://nes-digital-hub.vercel.app" target="_blank" rel="noopener" data-i18n="Support us at NES Digital Hub">Support us at NES Digital Hub</a>
+  </p>
+</footer>
+
+<div id="whatsNewModal" class="wn-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wnTitleText">
+  <div class="modal-card">
+    <h2 id="wnTitleText"></h2>
+    <ul class="wn-list" id="wnList"></ul>
+    <div class="toolbar-row" style="margin-top: 18px;">
+      <button class="btn" type="button" id="wnCloseBtn" data-i18n="Got it">Got it</button>
+    </div>
+  </div>
+</div>
+
+<div id="termsGate" class="terms-gate hidden" role="dialog" aria-modal="true" aria-labelledby="termsGateTitle">
+  <div class="terms-gate-card modal-card" id="termsGateMain">
+    <h2 id="termsGateTitle" data-i18n="Welcome to HEZ:LAB">Welcome to HEZ:LAB</h2>
+    <p data-i18n="HEZ:LAB lists the projects of Thit Sar (Henry) and links out to each live site. Your settings and coffee records stay on your device only. Nothing is sent to a server.">HEZ:LAB lists the projects of Thit Sar (Henry) and links out to each live site. Your settings and coffee records stay on your device only. Nothing is sent to a server.</p>
+    <p><a href="#terms" id="termsGateLink" data-i18n="Read the full Terms and Conditions">Read the full Terms and Conditions</a></p>
+    <div class="toolbar-row">
+      <button class="btn" type="button" id="termsGateAgree" data-i18n="I agree">I agree</button>
+      <button class="btn ghost" type="button" id="termsGateDecline" data-i18n="I do not agree">I do not agree</button>
+    </div>
+  </div>
+  <div class="terms-gate-card modal-card hidden" id="termsGateDeclined">
+    <h2 data-i18n="No problem">No problem</h2>
+    <p data-i18n="You can still look around, but the site works best once you agree to the terms.">You can still look around, but the site works best once you agree to the terms.</p>
+    <div class="toolbar-row">
+      <button class="btn" type="button" id="termsGateReview" data-i18n="Review terms">Review terms</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap" aria-live="polite"></div>
+<script>
+'use strict';
+/* Rule for future updates: bump APP_VERSION on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
+/* Version rule: bump the version on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
+const APP_VERSION = '1.0.0';
+const TERMS_VERSION = '1.0';
+/* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
+const MAINTENANCE = false;
+const WHATS_NEW = {
+  '1.0.0': [
+    'HEZ:LAB is live: every project in one place.',
+    'New app launches feed, newest first.',
+    'Project filters by category.',
+    'Request an app through Contact us.',
+    'Buy the creator a cup of coffee with KBZPay.'
+  ]
+};
+/* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
+const PATCH_DATES = {
+  '1.0.0': '10 Dec 2026'
+};
+
+/* Lofi tracks for the maintenance screen, same 3 tracks as the NES apps. Pixabay Music, free to stream, no file stored. */
+const LOFI_TRACKS = [
+  { title: 'Tokyo Lofi', artist: 'ZephiraMusic', url: 'https://cdn.pixabay.com/download/audio/2026/09/16/audio_d11dc204cf.mp3?filename=zephiramusic-tokyo-lofi-604786.mp3' },
+  { title: 'Lofi', artist: 'Sub_Clair', url: 'https://cdn.pixabay.com/download/audio/2026/08/15/audio_7249b5f798.mp3?filename=sub_clair-lofi-586095.mp3' },
+  { title: 'Lofi Music', artist: 'BLESKSOUND', url: 'https://cdn.pixabay.com/download/audio/2026/11/29/audio_485b046643.mp3?filename=blesksound-lofi-music-643774.mp3' }
+];
+
+/* Projects: every URL was curl-checked live on 10 Dec 2026. url null means coming soon. */
+const PROJECTS = [
+  { name: 'NES Digital Hub', url: 'https://nes-digital-hub.vercel.app', cat: 'Shop', desc: 'Digital shop in MMK: subscriptions, gift cards, game top-ups, ordered on Telegram.' },
+  { name: 'NES Tools', url: 'https://nes-tools-app.vercel.app', cat: 'Tools', desc: 'Free on-device tools: Downloader, Media Player, Fonts, PDF Viewer, Notes.' },
+  { name: 'NES:Sudoku', url: 'https://nes-sudoku.vercel.app', cat: 'Games', desc: 'Sudoku with 100 levels, account, board themes, lives and powers.' },
+  { name: 'NES Finance', url: 'https://nes-finance.vercel.app', cat: 'Finance', desc: 'MMK expense tracker with Excel and KBZPay file import, savings goals, and vouchers.' },
+  { name: 'NES:Focus', url: 'https://nes-focus.vercel.app', cat: 'Other', desc: 'Focus and mindfulness sessions with calm songs, meditation timers, and mood check-ins.' },
+  { name: 'Elevate+', url: 'https://elevate-plus.vercel.app', cat: 'Study', desc: 'Online tutor marketplace for Myanmar, find and book tutors.' },
+  { name: 'FUND', url: 'https://fund-savings.vercel.app', cat: 'Finance', desc: 'Savings app in MMK with goals, rules, and vouchers.' },
+  { name: 'BADDA', url: 'https://vincenthenry21.github.io/badda/', cat: 'Games', desc: '5v5 3D MOBA inspired by Myanmar martial arts and mythology.' },
+  { name: 'CineSub', url: 'https://vincenthenry21.github.io/cinesub/', cat: 'Tools', desc: 'Cinema stream and Myanmar subtitle player.' },
+  { name: 'Font PNG Creator', url: 'https://font-png-creator.vercel.app/', cat: 'Tools', desc: 'Type text, pick a font, export a PNG.' },
+  { name: 'Ascend', url: 'https://ascend-study-564.netlify.app', cat: 'Study', desc: 'Study app with notes, quizzes, and progress.' },
+  { name: 'NXT OS', url: 'https://vincenthenry21.github.io/txt/', cat: 'Tools', desc: 'Word processor and multi-app suite.' },
+  { name: 'L3ARN', url: 'https://vincenthenry21.github.io/l3arn/', cat: 'Study', desc: 'Study hub with flashcards and quizzes.' },
+  { name: 'NMA Media Club', url: 'https://vincenthenry21.github.io/nma-media-club/', cat: 'Study', desc: 'Media club site with join form and rules.' },
+  { name: 'DigiCash', url: 'https://vincenthenry21.github.io/digicash/', cat: 'Finance', desc: 'MMK-first finance tracker.' },
+  { name: 'F1T', url: 'https://vincenthenry21.github.io/f1t/', cat: 'Other', desc: 'Calorie tracker in English and Burmese.' },
+  { name: 'NXT:Tunes', url: 'https://vincenthenry21.github.io/nxt-tunes/', cat: 'Music', desc: 'Spotify-like music player.' },
+  { name: 'EVERWILD', url: 'https://vincenthenry21.github.io/everwild/', cat: 'Games', desc: 'Browser exploration game, The Living Isles.' },
+  { name: 'THE HOLLOW TIDE', url: 'https://vincenthenry21.github.io/hollow-tide/', cat: 'Games', desc: 'Original browser game.' },
+  { name: 'BHADDA', url: 'https://bhadda.pages.dev/', cat: 'Games', desc: 'Beyond and Infinity text RPG.' },
+  { name: 'P3RI', url: 'https://vincenthenry21.github.io/p3ri-app/', cat: 'Tools', desc: 'Cycle and wellness tracker.' },
+  { name: 'NXTGEN', url: 'https://vincenthenry21.github.io/assignment-generator/', cat: 'Study', desc: 'Assignment generator web app.' },
+  { name: 'Summit Academy', url: 'https://summit-academy-b8968.web.app', cat: 'Study', desc: 'Mathematics academy platform.' },
+  { name: 'STARS', url: 'https://vincenthenry21.github.io/stars/', cat: 'Other', desc: 'A survival story.' },
+  { name: 'Tempo', url: 'https://vincenthenry21.github.io/Tempo-Task-App/', cat: 'Tools', desc: 'Task app.' },
+  { name: 'NES:Blocks', url: null, cat: 'Games', desc: 'Block Blast game, 500 levels, board grows every 20 levels.' },
+  { name: 'Keystone', url: null, cat: 'Fashion', desc: 'His clothing brand.' }
+];
+const FILTERS = ['All', 'Shop', 'Tools', 'Games', 'Study', 'Finance', 'Music', 'Fashion', 'Other'];
+
+/* New app launches, newest first. Add one entry per launch. */
+const LAUNCHES = [
+  { app: 'NES:Sudoku', ver: 'v1.1.1', date: '10 Dec 2026', note: 'Navigation now works on iPad and desktop, and the header shows the full name on phones.' },
+  { app: 'NES Finance', ver: 'v1.0.4', date: '10 Dec 2026', note: 'Navigation on every screen size, so Settings and Card design are always one tap away.' },
+  { app: 'NES:Focus', ver: 'v1.1.0', date: '10 Dec 2026', note: 'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.' },
+  { app: 'NES Tools', ver: 'v1.1.1', date: '9 Dec 2026', note: 'PDF and media player fixes, browser downloads, and a better home screen.' },
+  { app: 'NES Digital Hub', ver: 'v3.1.0', date: '9 Dec 2026', note: 'Christmas theme, a new music playlist, and a Canva Education card.' }
+];
+
+const SERVICES = [
+  { icon: 'web', name: 'Web apps', desc: 'Working apps that run in the browser, on any phone.' },
+  { icon: 'game', name: 'Games', desc: 'Playable games, from puzzles to 3D worlds.' },
+  { icon: 'shop', name: 'Online shops', desc: 'Shops with products, prices, and Telegram orders.' },
+  { icon: 'study', name: 'Study tools', desc: 'Quizzes, flashcards, and learning hubs.' },
+  { icon: 'biz', name: 'Business tools', desc: 'Trackers, finance tools, and dashboards.' }
+];
+
+const TERMS_SECTIONS = [
+  { h: 'What this site is', p: 'HEZ:LAB is the studio site of Thit Sar, also known as Henry. It lists his projects and links out to each live site.' },
+  { h: 'Links to other sites', p: 'Each project link opens that project\u2019s own site. Each project has its own rules and terms.' },
+  { h: 'Coffee donations', p: 'A coffee is a voluntary gift, paid with KBZPay. It is not a purchase, and nothing is sold on this site.' },
+  { h: 'Your data', p: 'Settings and coffee records are saved only in your browser, on this device. Nothing is sent to a server. If you clear your browser data, your records are gone.' },
+  { h: 'Contact', p: 'Questions go through Telegram or email, and are answered by him directly.' },
+  { h: 'Changes', p: 'This page may change when the site changes. The version and date at the top show the current version.' }
+];
+const COOKIES_SECTIONS = [
+  { h: 'No tracking cookies', p: 'This site does not use tracking cookies, and does not follow you across other sites.' },
+  { h: 'Settings on your device', p: 'The site saves a few settings in your browser, such as theme, language, and whether you agreed to the terms, so it remembers your choices.' },
+  { h: 'Coffee records', p: 'Coffee records are saved on your device only, so you can see the coffees you bought.' },
+  { h: 'Clearing your data', p: 'Clearing your browser data removes these settings and records.' }
+];
+
+/* ---------------- i18n ---------------- */
+const I18N_EN = {
+  'Real apps, built for your phone.': 'Real apps, built for your phone.',
+  'Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.': 'Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.',
+  'Browse projects': 'Browse projects',
+  'Request an app': 'Request an app',
+  'New app launches': 'New app launches',
+  'What is HEZ Lab': 'What is HEZ Lab',
+  'HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.': 'HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.',
+  'Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.': 'Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.',
+  'Projects': 'Projects',
+  'Services': 'Services',
+  'Support': 'Support',
+  'Questions, or a coffee to keep HEZ:LAB free.': 'Questions, or a coffee to keep HEZ:LAB free.',
+  'Contact us': 'Contact us',
+  'Ask us anything, we will get back to you.': 'Ask us anything, we will get back to you.',
+  'Your name (optional)': 'Your name (optional)',
+  'Your question': 'Your question',
+  'Write your question here': 'Write your question here',
+  'Send': 'Send',
+  'Message us on Telegram': 'Message us on Telegram',
+  'Email us': 'Email us',
+  'Your question opens in Telegram. Nothing is sent from this app.': 'Your question opens in Telegram. Nothing is sent from this app.',
+  'Email': 'Email',
+  'Buy the creator a cup of coffee': 'Buy the creator a cup of coffee',
+  'Help keep HEZ:LAB free with a cup of coffee.': 'Help keep HEZ:LAB free with a cup of coffee.',
+  'Use KBZPay Scan to pay me': 'Use KBZPay Scan to pay me',
+  'Your coffee': 'Your coffee',
+  'Coffee amount (MMK, optional)': 'Coffee amount (MMK, optional)',
+  'Payment screenshot': 'Payment screenshot',
+  'Choose a screenshot': 'Choose a screenshot',
+  'No file chosen': 'No file chosen',
+  'Buy the coffee': 'Buy the coffee',
+  'Nothing is sent to a server. Your coffees are saved only on this device.': 'Nothing is sent to a server. Your coffees are saved only on this device.',
+  'Brewing your cup of coffee...': 'Brewing your cup of coffee...',
+  'Thanks for the coffee': 'Thanks for the coffee',
+  'Coffee saved.': 'Coffee saved.',
+  'Send the screenshot on Telegram': 'Send the screenshot on Telegram',
+  'Buy another coffee': 'Buy another coffee',
+  'Your coffees': 'Your coffees',
+  'No coffees yet. Buy the creator a cup to see it here.': 'No coffees yet. Buy the creator a cup to see it here.',
+  'Patch Notes': 'Patch Notes',
+  'Every version of HEZ:LAB, newest first.': 'Every version of HEZ:LAB, newest first.',
+  'Latest': 'Latest',
+  'Terms and Conditions': 'Terms and Conditions',
+  'Cookie Policy': 'Cookie Policy',
+  'HEZ:LAB, version 1.0, 10 December 2026.': 'HEZ:LAB, version 1.0, 10 December 2026.',
+  'HEZ:LAB runs fully in your browser. Your settings and coffees stay on your device.': 'HEZ:LAB runs fully in your browser. Your settings and coffees stay on your device.',
+  'Developed by HEZ Lab': 'Developed by HEZ Lab',
+  'What\u2019s New': 'What\u2019s New',
+  'Support us at NES Digital Hub': 'Support us at NES Digital Hub',
+  'Got it': 'Got it',
+  'Welcome to HEZ:LAB': 'Welcome to HEZ:LAB',
+  'HEZ:LAB lists the projects of Thit Sar (Henry) and links out to each live site. Your settings and coffee records stay on your device only. Nothing is sent to a server.': 'HEZ:LAB lists the projects of Thit Sar (Henry) and links out to each live site. Your settings and coffee records stay on your device only. Nothing is sent to a server.',
+  'Read the full Terms and Conditions': 'Read the full Terms and Conditions',
+  'I agree': 'I agree',
+  'I do not agree': 'I do not agree',
+  'No problem': 'No problem',
+  'You can still look around, but the site works best once you agree to the terms.': 'You can still look around, but the site works best once you agree to the terms.',
+  'Review terms': 'Review terms',
+  'Under maintenance': 'Under maintenance',
+  'We\u2019re updating HEZ:LAB. We\u2019ll be back soon.': 'We\u2019re updating HEZ:LAB. We\u2019ll be back soon.',
+  'Back in about': 'Back in about',
+  'Almost done, checking...': 'Almost done, checking...',
+  'Lofi while you wait': 'Lofi while you wait',
+  'Music unavailable right now': 'Music unavailable right now',
+  'Open': 'Open',
+  'Coming soon': 'Coming soon',
+  'All': 'All',
+  'Shop': 'Shop',
+  'Tools': 'Tools',
+  'Games': 'Games',
+  'Study': 'Study',
+  'Finance': 'Finance',
+  'Music': 'Music',
+  'Fashion': 'Fashion',
+  'Other': 'Other',
+  'projects live': 'projects live',
+  'coming soon': 'coming soon',
+  'No projects in this category yet.': 'No projects in this category yet.',
+  'Hi, I would like to request an app: ': 'Hi, I would like to request an app: ',
+  'Please write your question first.': 'Please write your question first.',
+  'Opening Telegram...': 'Opening Telegram...',
+  'Coffee saved. Thank you!': 'Coffee saved. Thank you!',
+  'Choose a screenshot first.': 'Choose a screenshot first.',
+  'Digital shop in MMK: subscriptions, gift cards, game top-ups, ordered on Telegram.': 'Digital shop in MMK: subscriptions, gift cards, game top-ups, ordered on Telegram.',
+  'Free on-device tools: Downloader, Media Player, Fonts, PDF Viewer, Notes.': 'Free on-device tools: Downloader, Media Player, Fonts, PDF Viewer, Notes.',
+  'Sudoku with 100 levels, account, board themes, lives and powers.': 'Sudoku with 100 levels, account, board themes, lives and powers.',
+  'MMK expense tracker with Excel and KBZPay file import, savings goals, and vouchers.': 'MMK expense tracker with Excel and KBZPay file import, savings goals, and vouchers.',
+  'Focus and mindfulness sessions with calm songs, meditation timers, and mood check-ins.': 'Focus and mindfulness sessions with calm songs, meditation timers, and mood check-ins.',
+  'Online tutor marketplace for Myanmar, find and book tutors.': 'Online tutor marketplace for Myanmar, find and book tutors.',
+  'Savings app in MMK with goals, rules, and vouchers.': 'Savings app in MMK with goals, rules, and vouchers.',
+  '5v5 3D MOBA inspired by Myanmar martial arts and mythology.': '5v5 3D MOBA inspired by Myanmar martial arts and mythology.',
+  'Cinema stream and Myanmar subtitle player.': 'Cinema stream and Myanmar subtitle player.',
+  'Type text, pick a font, export a PNG.': 'Type text, pick a font, export a PNG.',
+  'Study app with notes, quizzes, and progress.': 'Study app with notes, quizzes, and progress.',
+  'Word processor and multi-app suite.': 'Word processor and multi-app suite.',
+  'Study hub with flashcards and quizzes.': 'Study hub with flashcards and quizzes.',
+  'Media club site with join form and rules.': 'Media club site with join form and rules.',
+  'MMK-first finance tracker.': 'MMK-first finance tracker.',
+  'Calorie tracker in English and Burmese.': 'Calorie tracker in English and Burmese.',
+  'Spotify-like music player.': 'Spotify-like music player.',
+  'Browser exploration game, The Living Isles.': 'Browser exploration game, The Living Isles.',
+  'Original browser game.': 'Original browser game.',
+  'Beyond and Infinity text RPG.': 'Beyond and Infinity text RPG.',
+  'Cycle and wellness tracker.': 'Cycle and wellness tracker.',
+  'Assignment generator web app.': 'Assignment generator web app.',
+  'Mathematics academy platform.': 'Mathematics academy platform.',
+  'A survival story.': 'A survival story.',
+  'Task app.': 'Task app.',
+  'Block Blast game, 500 levels, board grows every 20 levels.': 'Block Blast game, 500 levels, board grows every 20 levels.',
+  'His clothing brand.': 'His clothing brand.',
+  'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'Navigation now works on iPad and desktop, and the header shows the full name on phones.',
+  'Navigation on every screen size, so Settings and Card design are always one tap away.': 'Navigation on every screen size, so Settings and Card design are always one tap away.',
+  'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.': 'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.',
+  'PDF and media player fixes, browser downloads, and a better home screen.': 'PDF and media player fixes, browser downloads, and a better home screen.',
+  'Christmas theme, a new music playlist, and a Canva Education card.': 'Christmas theme, a new music playlist, and a Canva Education card.',
+  'HEZ:LAB is live: every project in one place.': 'HEZ:LAB is live: every project in one place.',
+  'New app launches feed, newest first.': 'New app launches feed, newest first.',
+  'Project filters by category.': 'Project filters by category.',
+  'Request an app through Contact us.': 'Request an app through Contact us.',
+  'Buy the creator a cup of coffee with KBZPay.': 'Buy the creator a cup of coffee with KBZPay.',
+  'Web apps': 'Web apps',
+  'Working apps that run in the browser, on any phone.': 'Working apps that run in the browser, on any phone.',
+  'Playable games, from puzzles to 3D worlds.': 'Playable games, from puzzles to 3D worlds.',
+  'Online shops': 'Online shops',
+  'Shops with products, prices, and Telegram orders.': 'Shops with products, prices, and Telegram orders.',
+  'Study tools': 'Study tools',
+  'Quizzes, flashcards, and learning hubs.': 'Quizzes, flashcards, and learning hubs.',
+  'Business tools': 'Business tools',
+  'Trackers, finance tools, and dashboards.': 'Trackers, finance tools, and dashboards.',
+  'What this site is': 'What this site is',
+  'HEZ:LAB is the studio site of Thit Sar, also known as Henry. It lists his projects and links out to each live site.': 'HEZ:LAB is the studio site of Thit Sar, also known as Henry. It lists his projects and links out to each live site.',
+  'Links to other sites': 'Links to other sites',
+  'Each project link opens that project\u2019s own site. Each project has its own rules and terms.': 'Each project link opens that project\u2019s own site. Each project has its own rules and terms.',
+  'Coffee donations': 'Coffee donations',
+  'A coffee is a voluntary gift, paid with KBZPay. It is not a purchase, and nothing is sold on this site.': 'A coffee is a voluntary gift, paid with KBZPay. It is not a purchase, and nothing is sold on this site.',
+  'Your data': 'Your data',
+  'Settings and coffee records are saved only in your browser, on this device. Nothing is sent to a server. If you clear your browser data, your records are gone.': 'Settings and coffee records are saved only in your browser, on this device. Nothing is sent to a server. If you clear your browser data, your records are gone.',
+  'Contact': 'Contact',
+  'Questions go through Telegram or email, and are answered by him directly.': 'Questions go through Telegram or email, and are answered by him directly.',
+  'Changes': 'Changes',
+  'This page may change when the site changes. The version and date at the top show the current version.': 'This page may change when the site changes. The version and date at the top show the current version.',
+  'No tracking cookies': 'No tracking cookies',
+  'This site does not use tracking cookies, and does not follow you across other sites.': 'This site does not use tracking cookies, and does not follow you across other sites.',
+  'Settings on your device': 'Settings on your device',
+  'The site saves a few settings in your browser, such as theme, language, and whether you agreed to the terms, so it remembers your choices.': 'The site saves a few settings in your browser, such as theme, language, and whether you agreed to the terms, so it remembers your choices.',
+  'Coffee records': 'Coffee records',
+  'Coffee records are saved on your device only, so you can see the coffees you bought.': 'Coffee records are saved on your device only, so you can see the coffees you bought.',
+  'Clearing your data': 'Clearing your data',
+  'Clearing your browser data removes these settings and records.': 'Clearing your browser data removes these settings and records.'
+};
+
+const I18N_MY = {
+  'Real apps, built for your phone.': 'သင့်ဖုန်းအတွက် တည်ဆောက်ထားသော အစစ်အမှန် အက်ပ်များ။',
+  'Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.': 'အစစ်အမှန် အက်ပ်များ၊ ဂိမ်းများနှင့် ဆိုင်များ။ သင့်လက်ထဲက ဖုန်းအတွက် တည်ဆောက်ထားပြီး အင်္ဂါရပ်တိုင်းက အမှန်တကယ် အလုပ်လုပ်သည်။',
+  'Browse projects': 'ပရောဂျက်များ ကြည့်ရှုရန်',
+  'Request an app': 'အက်ပ်တစ်ခု တောင်းဆိုရန်',
+  'New app launches': 'အက်ပ်အသစ်များ',
+  'What is HEZ Lab': 'HEZ Lab ဆိုတာဘာလဲ',
+  'HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.': 'HEZ Lab သည် Thit Sar (Henry) ၏ ဆော့ဖ်ဝဲလ်စတူဒီယို ဖြစ်သည်။ သူသည် အစစ်အမှန် အလုပ်လုပ်သော ဝဘ်အက်ပ်များ၊ ဂိမ်းများ၊ အွန်လိုင်းဆိုင်များနှင့် လေ့လာရေးကိရိယာများကို မိုဘိုင်းဦးစားပေးဖြင့် တည်ဆောက်သည်။',
+  'Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.': 'ဤစာမျက်နှာပေါ်က ပရောဂျက်တိုင်းသည် ယနေ့ဖွင့်၍ သုံးနိုင်သော အစစ်အမှန် ဆိုက်များ ဖြစ်သည်။ အင်္ဂါရပ်တစ်ခုကို ဖော်ပြထားလျှင် ၎င်းအလုပ်လုပ်သည်။ မပြင်ဆင်ရသေးလျှင် မကြာမီ လာမည်ဟု ဖော်ပြထားသည်။',
+  'Projects': 'ပရောဂျက်များ',
+  'Services': 'ဝန်ဆောင်မှုများ',
+  'Support': 'အကူအညီ',
+  'Questions, or a coffee to keep HEZ:LAB free.': 'မေးခွန်းများ သို့မဟုတ် HEZ:LAB ကို အခမဲ့ ဆက်လက်ထားနိုင်ရန် ကော်ဖီတစ်ခွက်။',
+  'Contact us': 'ဆက်သွယ်ရန်',
+  'Ask us anything, we will get back to you.': 'ဘာမဆို မေးနိုင်ပါသည်၊ ကျွန်ုပ်တို့ ပြန်လည်ဆက်သွယ်ပါမည်။',
+  'Your name (optional)': 'သင့်အမည် (မဖြစ်မနေ မဟုတ်ပါ)',
+  'Your question': 'သင့်မေးခွန်း',
+  'Write your question here': 'သင့်မေးခွန်းကို ဤနေရာတွင် ရေးပါ',
+  'Send': 'ပို့ရန်',
+  'Message us on Telegram': 'Telegram တွင် မက်ဆေ့ချ်ပို့ရန်',
+  'Email us': 'အီးမေးလ်ပို့ရန်',
+  'Your question opens in Telegram. Nothing is sent from this app.': 'သင့်မေးခွန်းကို Telegram တွင် ဖွင့်ပေးပါမည်။ ဤအက်ပ်မှ မည်သည့်အရာမျှ မပို့ပါ။',
+  'Email': 'အီးမေးလ်',
+  'Buy the creator a cup of coffee': 'ဖန်တီးသူကို ကော်ဖီတစ်ခွက် ဝယ်ပေးပါ',
+  'Help keep HEZ:LAB free with a cup of coffee.': 'ကော်ဖီတစ်ခွက်ဖြင့် HEZ:LAB ကို အခမဲ့ ဆက်လက်ထားနိုင်ရန် ကူညီပါ။',
+  'Use KBZPay Scan to pay me': 'KBZPay Scan ဖြင့် ပေးချေပါ',
+  'Your coffee': 'သင့်ကော်ဖီ',
+  'Coffee amount (MMK, optional)': 'ကော်ဖီပမာဏ (ကျပ်၊ မဖြစ်မနေ မဟုတ်ပါ)',
+  'Payment screenshot': 'ငွေပေးချေမှု မျက်နှာပြင် ဓာတ်ပုံ',
+  'Choose a screenshot': 'မျက်နှာပြင် ဓာတ်ပုံ ရွေးပါ',
+  'No file chosen': 'ဖိုင် မရွေးရသေးပါ',
+  'Buy the coffee': 'ကော်ဖီ ဝယ်ရန်',
+  'Nothing is sent to a server. Your coffees are saved only on this device.': 'ဆာဗာသို့ မည်သည့်အရာမျှ မပို့ပါ။ သင့်ကော်ဖီများကို ဤစက်ပေါ်တွင်သာ သိမ်းထားသည်။',
+  'Brewing your cup of coffee...': 'သင့်ကော်ဖီခွက်ကို ပြင်ဆင်နေပါသည်...',
+  'Thanks for the coffee': 'ကော်ဖီအတွက် ကျေးဇူးတင်ပါသည်',
+  'Coffee saved.': 'ကော်ဖီ သိမ်းဆည်းပြီးပါပြီ။',
+  'Send the screenshot on Telegram': 'မျက်နှာပြင် ဓာတ်ပုံကို Telegram တွင် ပို့ရန်',
+  'Buy another coffee': 'နောက်ထပ် ကော်ဖီတစ်ခွက် ဝယ်ရန်',
+  'Your coffees': 'သင့်ကော်ဖီများ',
+  'No coffees yet. Buy the creator a cup to see it here.': 'ကော်ဖီ မရှိသေးပါ။ ဖန်တီးသူကို ကော်ဖီတစ်ခွက် ဝယ်ပေးပါ။',
+  'Patch Notes': 'Patch Notes',
+  'Every version of HEZ:LAB, newest first.': 'HEZ:LAB ၏ ဗားရှင်းတိုင်း၊ အသစ်ဆုံး အရင်။',
+  'Latest': 'အသစ်ဆုံး',
+  'Terms and Conditions': 'စည်းကမ်းချက်များ',
+  'Cookie Policy': 'Cookie မူဝါဒ',
+  'HEZ:LAB, version 1.0, 10 December 2026.': 'HEZ:LAB၊ ဗားရှင်း 1.0၊ 10 ဒီဇင်ဘာ 2026။',
+  'HEZ:LAB runs fully in your browser. Your settings and coffees stay on your device.': 'HEZ:LAB သည် သင့်ဘရောက်ဆာထဲတွင် အပြည့်အဝ အလုပ်လုပ်သည်။ သင့်ဆက်တင်များနှင့် ကော်ဖီများသည် သင့်စက်ပေါ်တွင်သာ ရှိသည်။',
+  'Developed by HEZ Lab': 'HEZ Lab မှ တီထွင်သည်',
+  'What\u2019s New': "What's New",
+  'Support us at NES Digital Hub': 'NES Digital Hub တွင် ကျွန်ုပ်တို့ကို အားပေးပါ',
+  'Got it': 'နားလည်ပါပြီ',
+  'Welcome to HEZ:LAB': 'HEZ:LAB သို့ ကြိုဆိုပါသည်',
+  'HEZ:LAB lists the projects of Thit Sar (Henry) and links out to each live site. Your settings and coffee records stay on your device only. Nothing is sent to a server.': 'HEZ:LAB သည် Thit Sar (Henry) ၏ ပရောဂျက်များကို စာရင်းပြုစုပြီး လက်ရှိဆိုက်တိုင်းသို့ လင့်ခ်ပေးထားသည်။ သင့်ဆက်တင်များနှင့် ကော်ဖီမှတ်တမ်းများသည် သင့်စက်ပေါ်တွင်သာ ရှိသည်။ ဆာဗာသို့ မည်သည့်အရာမျှ မပို့ပါ။',
+  'Read the full Terms and Conditions': 'စည်းကမ်းချက်များ အပြည့်အစုံကို ဖတ်ရန်',
+  'I agree': 'သဘောတူပါသည်',
+  'I do not agree': 'သဘောမတူပါ',
+  'No problem': 'ပြဿနာ မရှိပါ',
+  'You can still look around, but the site works best once you agree to the terms.': 'သင်သည် ဆက်လက် ကြည့်ရှုနိုင်ပါသည်၊ သို့သော် စည်းကမ်းချက်များကို သဘောတူပြီးမှ ဆိုက်က အကောင်းဆုံး အလုပ်လုပ်ပါမည်။',
+  'Review terms': 'စည်းကမ်းချက်များ ပြန်ကြည့်ရန်',
+  'Under maintenance': 'ပြုပြင်နေပါသည်',
+  'We\u2019re updating HEZ:LAB. We\u2019ll be back soon.': 'HEZ:LAB ကို အဆင့်မြှင့်နေပါသည်။ မကြာမီ ပြန်လာပါမည်။',
+  'Back in about': 'ပြန်လာရန် ခန့်မှန်းခြေ',
+  'Almost done, checking...': 'ပြီးခါနီးပါပြီ၊ စစ်ဆေးနေပါသည်...',
+  'Lofi while you wait': 'စောင့်နေစဉ် Lofi နားထောင်ပါ',
+  'Music unavailable right now': 'ယခုအချိန် ဂီတမရနိုင်ပါ',
+  'Open': 'ဖွင့်ရန်',
+  'Coming soon': 'မကြာမီ လာမည်',
+  'All': 'အားလုံး',
+  'Shop': 'ဆိုင်',
+  'Tools': 'ကိရိယာများ',
+  'Games': 'ဂိမ်းများ',
+  'Study': 'လေ့လာရေး',
+  'Finance': 'ငွေကြေး',
+  'Music': 'ဂီတ',
+  'Fashion': 'ဖက်ရှင်',
+  'Other': 'အခြား',
+  'projects live': 'ပရောဂျက်များ အသက်ဝင်နေသည်',
+  'coming soon': 'မကြာမီ လာမည်',
+  'No projects in this category yet.': 'ဤအမျိုးအစားတွင် ပရောဂျက်မရှိသေးပါ။',
+  'Hi, I would like to request an app: ': 'မင်္ဂလာပါ၊ အက်ပ်တစ်ခု တောင်းဆိုချင်ပါသည်။ ',
+  'Please write your question first.': 'သင့်မေးခွန်းကို အရင် ရေးပေးပါ။',
+  'Opening Telegram...': 'Telegram ဖွင့်နေပါသည်...',
+  'Coffee saved. Thank you!': 'ကော်ဖီ သိမ်းဆည်းပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။',
+  'Choose a screenshot first.': 'မျက်နှာပြင် ဓာတ်ပုံကို အရင် ရွေးပေးပါ။',
+  'Digital shop in MMK: subscriptions, gift cards, game top-ups, ordered on Telegram.': 'ကျပ်ဖြင့် ရောင်းသော ဒစ်ဂျစ်တယ်ဆိုင်။ စာရင်းသွင်းမှုများ၊ လက်ဆောင်ကတ်များ၊ ဂိမ်းငွေဖြည့်မှုများ၊ Telegram မှ မှာယူနိုင်သည်။',
+  'Free on-device tools: Downloader, Media Player, Fonts, PDF Viewer, Notes.': 'စက်ပေါ်တွင် အခမဲ့ သုံးနိုင်သော ကိရိယာများ။ ဒေါင်းလုဒ်လုပ်ရန်၊ မီဒီယာဖွင့်ရန်၊ ဖောင့်၊ PDF ဖတ်ရန်၊ မှတ်စုရေးရန်။',
+  'Sudoku with 100 levels, account, board themes, lives and powers.': 'အဆင့် 100 ပါသော Sudoku၊ အကောင့်၊ ဘုတ်အပြင်အဆင်၊ အသက်များနှင့် စွမ်းအားများ။',
+  'MMK expense tracker with Excel and KBZPay file import, savings goals, and vouchers.': 'ကျပ်ဖြင့် အသုံးစရိတ် မှတ်တမ်းတင်ရန်၊ Excel နှင့် KBZPay ဖိုင်များ သွင်းရန်၊ စုဆောင်းမှု ရည်မှန်းချက်များနှင့် ကူပွန်များ။',
+  'Focus and mindfulness sessions with calm songs, meditation timers, and mood check-ins.': 'အာရုံစိုက်ခြင်းနှင့် စိတ်ငြိမ်သက်ခြင်း အစီအစဉ်များ၊ ငြိမ်သက်သော သီချင်းများ၊ တရားထိုင်ချိန်တိုင်းကိရိယာများနှင့် စိတ်ခံစားမှု စစ်ဆေးခြင်းများ။',
+  'Online tutor marketplace for Myanmar, find and book tutors.': 'မြန်မာနိုင်ငံအတွက် အွန်လိုင်း ကျူရှင်ဆရာ ဈေးကွက်၊ ဆရာများကို ရှာဖွေ၍ ကြိုတင်စာရင်းသွင်းနိုင်သည်။',
+  'Savings app in MMK with goals, rules, and vouchers.': 'ကျပ်ဖြင့် စုဆောင်းရန် အက်ပ်၊ ရည်မှန်းချက်များ၊ စည်းမျဉ်းများနှင့် ကူပွန်များ။',
+  '5v5 3D MOBA inspired by Myanmar martial arts and mythology.': 'မြန်မာ ကိုယ်ခံပညာနှင့် ဒဏ္ဍာရီတို့မှ စိတ်ကူးရသော 5v5 3D MOBA ဂိမ်း။',
+  'Cinema stream and Myanmar subtitle player.': 'ရုပ်ရှင်ကြည့်ရန် နှင့် မြန်မာစာတန်းထိုး ဖွင့်ရန်။',
+  'Type text, pick a font, export a PNG.': 'စာရိုက်ပါ၊ ဖောင့်ရွေးပါ၊ PNG အဖြစ် ထုတ်ယူပါ။',
+  'Study app with notes, quizzes, and progress.': 'မှတ်စုများ၊ မေးခွန်းများနှင့် တိုးတက်မှုများဖြင့် လေ့လာရန် အက်ပ်။',
+  'Word processor and multi-app suite.': 'စာစီစာရိုက်ကိရိယာနှင့် အက်ပ်များစွာ ပါဝင်သော စုစည်းမှု။',
+  'Study hub with flashcards and quizzes.': 'ဖလက်ရှ်ကတ်များနှင့် မေးခွန်းများဖြင့် လေ့လာရေးစင်တာ။',
+  'Media club site with join form and rules.': 'ပါဝင်ရန် ဖောင်နှင့် စည်းမျဉ်းများပါသော မီဒီယာကလပ် ဆိုက်။',
+  'MMK-first finance tracker.': 'ကျပ်ကို ဦးစားပေးသော ငွေကြေး မှတ်တမ်းတင်ရန် ကိရိယာ။',
+  'Calorie tracker in English and Burmese.': 'အင်္ဂလိပ်နှင့် မြန်မာဘာသာဖြင့် ကယ်လိုရီ မှတ်တမ်းတင်ရန်။',
+  'Spotify-like music player.': 'Spotify ကဲ့သို့သော ဂီတဖွင့်စက်။',
+  'Browser exploration game, The Living Isles.': 'ဘရောက်ဆာတွင် ကစားနိုင်သော စူးစမ်းလေ့လာရေးဂိမ်း၊ The Living Isles။',
+  'Original browser game.': 'မူရင်း ဘရောက်ဆာဂိမ်း။',
+  'Beyond and Infinity text RPG.': 'Beyond နှင့် Infinity စာသား RPG။',
+  'Cycle and wellness tracker.': 'စက်ဝန်းနှင့် ကျန်းမာရေး မှတ်တမ်းတင်ရန်။',
+  'Assignment generator web app.': 'တာဝန်များကို ထုတ်ပေးသော ဝဘ်အက်ပ်။',
+  'Mathematics academy platform.': 'သင်္ချာသင်တန်း ပလက်ဖောင်း။',
+  'A survival story.': 'ရှင်သန်ရေး ဇာတ်လမ်း။',
+  'Task app.': 'အလုပ်များ စီမံရန် အက်ပ်။',
+  'Block Blast game, 500 levels, board grows every 20 levels.': 'Block Blast ဂိမ်း၊ အဆင့် 500၊ အဆင့် 20 တိုင်းတွင် ဘုတ်ကြီးလာသည်။',
+  'His clothing brand.': 'သူ၏ အဝတ်အထည် အမှတ်တံဆိပ်။',
+  'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'iPad နှင့် ကွန်ပျူတာတွင် လမ်းညွှန်မှု အလုပ်လုပ်ပြီး ဖုန်းတွင် ခေါင်းစဉ်အမည်အပြည့်အစုံကို ပြသည်။',
+  'Navigation on every screen size, so Settings and Card design are always one tap away.': 'မျက်နှာပြင်အရွယ်အစားတိုင်းတွင် လမ်းညွှန်မှု ရှိပြီး Settings နှင့် Card design ကို တစ်ချက်နှိပ်ရုံဖြင့် ရောက်နိုင်သည်။',
+  'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.': 'ပိုမိုသန့်ရှင်းသော ဒီဇိုင်းစနစ်၊ အသက်ရှူနေသော ကြာပန်းသူငယ်ချင်းနှင့် ကိုယ်ပိုင်ဟန်ပါသော အပြင်အဆင် 6 ခု။',
+  'PDF and media player fixes, browser downloads, and a better home screen.': 'PDF နှင့် မီဒီယာဖွင့်စက် ပြင်ဆင်မှုများ၊ ဘရောက်ဆာ ဒေါင်းလုဒ်များနှင့် ပိုမိုကောင်းမွန်သော ပင်မစာမျက်နှာ။',
+  'Christmas theme, a new music playlist, and a Canva Education card.': 'ခရစ္စမတ် အပြင်အဆင်၊ ဂီတစာရင်းအသစ်နှင့် Canva Education ကတ်။',
+  'HEZ:LAB is live: every project in one place.': 'HEZ:LAB အသက်ဝင်ပါပြီ။ ပရောဂျက်တိုင်းကို တစ်နေရာတည်းတွင် ကြည့်နိုင်သည်။',
+  'New app launches feed, newest first.': 'အက်ပ်အသစ်များ စာရင်း၊ အသစ်ဆုံး အရင်။',
+  'Project filters by category.': 'အမျိုးအစားအလိုက် ပရောဂျက်များ စစ်ထုတ်နိုင်သည်။',
+  'Request an app through Contact us.': 'ဆက်သွယ်ရန်မှတစ်ဆင့် အက်ပ်တစ်ခု တောင်းဆိုနိုင်သည်။',
+  'Buy the creator a cup of coffee with KBZPay.': 'KBZPay ဖြင့် ဖန်တီးသူကို ကော်ဖီတစ်ခွက် ဝယ်ပေးနိုင်သည်။',
+  'Web apps': 'ဝဘ်အက်ပ်များ',
+  'Working apps that run in the browser, on any phone.': 'ဘရောက်ဆာတွင် အလုပ်လုပ်သော အက်ပ်များ၊ ဖုန်းတိုင်းတွင် သုံးနိုင်သည်။',
+  'Playable games, from puzzles to 3D worlds.': 'ပဟေဠိများမှ 3D ကမ္ဘာများအထိ ကစားနိုင်သော ဂိမ်းများ။',
+  'Online shops': 'အွန်လိုင်းဆိုင်များ',
+  'Shops with products, prices, and Telegram orders.': 'ထုတ်ကုန်များ၊ ဈေးနှုန်းများနှင့် Telegram မှ မှာယူနိုင်သော ဆိုင်များ။',
+  'Study tools': 'လေ့လာရေးကိရိယာများ',
+  'Quizzes, flashcards, and learning hubs.': 'မေးခွန်းများ၊ ဖလက်ရှ်ကတ်များနှင့် လေ့လာရေးစင်တာများ။',
+  'Business tools': 'လုပ်ငန်းသုံး ကိရိယာများ',
+  'Trackers, finance tools, and dashboards.': 'မှတ်တမ်းတင်ရန် ကိရိယာများ၊ ငွေကြေးကိရိယာများနှင့် ဒက်ရှ်ဘုတ်များ။',
+  'What this site is': 'ဤဆိုက်၏ အကြောင်း',
+  'HEZ:LAB is the studio site of Thit Sar, also known as Henry. It lists his projects and links out to each live site.': 'HEZ:LAB သည် Thit Sar (Henry) ၏ စတူဒီယိုဆိုက် ဖြစ်သည်။ သူ၏ပရောဂျက်များကို စာရင်းပြုစုပြီး လက်ရှိဆိုက်တိုင်းသို့ လင့်ခ်ပေးထားသည်။',
+  'Links to other sites': 'အခြားဆိုက်များသို့ လင့်ခ်များ',
+  'Each project link opens that project\u2019s own site. Each project has its own rules and terms.': 'ပရောဂျက်လင့်ခ်တစ်ခုစီသည် ထိုပရောဂျက်၏ ကိုယ်ပိုင်ဆိုက်ကို ဖွင့်ပေးသည်။ ပရောဂျက်တိုင်းတွင် ကိုယ်ပိုင်စည်းမျဉ်းများ ရှိသည်။',
+  'Coffee donations': 'ကော်ဖီ လှူဒါန်းခြင်း',
+  'A coffee is a voluntary gift, paid with KBZPay. It is not a purchase, and nothing is sold on this site.': 'ကော်ဖီတစ်ခွက်သည် စေတနာဖြင့် ပေးသော လက်ဆောင်ဖြစ်ပြီး KBZPay ဖြင့် ပေးချေသည်။ ၎င်းသည် ဝယ်ယူခြင်း မဟုတ်ပါ၊ ဤဆိုက်တွင် မည်သည့်အရာမျှ မရောင်းပါ။',
+  'Your data': 'သင့်အချက်အလက်',
+  'Settings and coffee records are saved only in your browser, on this device. Nothing is sent to a server. If you clear your browser data, your records are gone.': 'ဆက်တင်များနှင့် ကော်ဖီမှတ်တမ်းများသည် သင့်ဘရောက်ဆာတွင်၊ ဤစက်ပေါ်တွင်သာ သိမ်းဆည်းထားသည်။ ဆာဗာသို့ မည်သည့်အရာမျှ မပို့ပါ။ ဘရောက်ဆာအချက်အလက်များကို ရှင်းလိုက်လျှင် သင့်မှတ်တမ်းများ ပျောက်သွားပါမည်။',
+  'Contact': 'ဆက်သွယ်ရန်',
+  'Questions go through Telegram or email, and are answered by him directly.': 'မေးခွန်းများကို Telegram သို့မဟုတ် အီးမေးလ်မှတစ်ဆင့် ပို့နိုင်ပြီး သူကိုယ်တိုင် တိုက်ရိုက် ဖြေကြားပေးပါမည်။',
+  'Changes': 'ပြောင်းလဲမှုများ',
+  'This page may change when the site changes. The version and date at the top show the current version.': 'ဆိုက် ပြောင်းလဲလျှင် ဤစာမျက်နှာလည်း ပြောင်းလဲနိုင်သည်။ အပေါ်တွင် ဖော်ပြထားသော ဗားရှင်းနှင့် ရက်စွဲက လက်ရှိဗားရှင်းကို ပြသည်။',
+  'No tracking cookies': 'ခြေရာခံသော Cookie များ မသုံးပါ',
+  'This site does not use tracking cookies, and does not follow you across other sites.': 'ဤဆိုက်သည် ခြેરာခံသော Cookie များ မသုံးပါ၊ အခြားဆိုက်များသို့ သင့်ကို လိုက်လံခြေရာမခံပါ။',
+  'Settings on your device': 'သင့်စက်ပေါ်က ဆက်တင်များ',
+  'The site saves a few settings in your browser, such as theme, language, and whether you agreed to the terms, so it remembers your choices.': 'ဆိုက်သည် အပြင်အဆင်၊ ဘာသာစကားနှင့် စည်းကမ်းချက်များကို သဘောတူခြင်း စသည့် ဆက်တင်အနည်းငယ်ကို သင့်ဘရောက်ဆာတွင် သိမ်းထားပြီး သင့်ရွေးချယ်မှုများကို မှတ်မိစေသည်။',
+  'Coffee records': 'ကော်ဖီမှတ်တမ်းများ',
+  'Coffee records are saved on your device only, so you can see the coffees you bought.': 'ကော်ဖီမှတ်တမ်းများသည် သင့်စက်ပေါ်တွင်သာ သိမ်းထားပြီး သင်ဝယ်ခဲ့သော ကော်ဖီများကို ကြည့်နိုင်သည်။',
+  'Clearing your data': 'သင့်အချက်အလက်များကို ရှင်းလင်းခြင်း',
+  'Clearing your browser data removes these settings and records.': 'ဘရောက်ဆာအချက်အလက်များကို ရှင်းလိုက်လျှင် ဤဆက်တင်များနှင့် မှတ်တမ်းများ ပျောက်သွားပါမည်။'
+};
+
+/* ---------------- Helpers and settings ---------------- */
+function $(s) { return document.querySelector(s); }
+function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function uid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function safeObjectURL(blob) {
+  try {
+    if (window.URL && typeof window.URL.createObjectURL === 'function') return window.URL.createObjectURL(blob);
+  } catch (e) {}
+  return null;
+}
+const SETTINGS_KEY = 'hez_lab_settings';
+let settings = { theme: 'light', lang: 'en', termsAccepted: false, termsVersion: '', lastSeenVersion: '' };
+try {
+  const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+  if (saved && typeof saved === 'object') settings = Object.assign(settings, saved);
+} catch (e) {}
+function saveSettingsNow() {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {}
+}
+function t(key) {
+  const dict = settings.lang === 'my' ? I18N_MY : I18N_EN;
+  return dict[key] != null ? dict[key] : key;
+}
+function applyLang(lang, forMaintenanceOnly) {
+  settings.lang = lang === 'my' ? 'my' : 'en';
+  document.documentElement.lang = settings.lang;
+  $$('#langSeg button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === settings.lang); });
+  if (!forMaintenanceOnly) {
+    $$('[data-i18n]').forEach(function (el) {
+      if (el.closest('[data-no-i18n]')) return;
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    $$('[data-i18n-ph]').forEach(function (el) {
+      if (el.closest('[data-no-i18n]')) return;
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph')));
+    });
+    renderHeroStats();
+    renderLaunches();
+    renderFilters();
+    renderProjects();
+    renderServices();
+    renderTerms();
+    renderCookies();
+    renderCoffees();
+  }
+  saveSettingsNow();
+}
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', settings.theme === 'dark');
+  const moon = $('#themeIconMoon'), sun = $('#themeIconSun');
+  if (moon) moon.classList.toggle('hidden', settings.theme === 'dark');
+  if (sun) sun.classList.toggle('hidden', settings.theme !== 'dark');
+  saveSettingsNow();
+}
+function toast(msg) {
+  const wrap = $('#toastWrap');
+  if (!wrap) return;
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(function () { el.remove(); }, 3200);
+}
+
+/* ---------------- IndexedDB for coffee screenshots ---------------- */
+let idbDb = null, idbTried = false;
+function idbOpen() {
+  if (idbDb) return Promise.resolve(idbDb);
+  if (idbTried) return Promise.reject(new Error('idb unavailable'));
+  idbTried = true;
+  return new Promise(function (resolve, reject) {
+    if (!window.indexedDB) { reject(new Error('no indexedDB')); return; }
+    const req = window.indexedDB.open('hez-lab-db', 1);
+    req.onupgradeneeded = function () {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('coffees')) db.createObjectStore('coffees', { keyPath: 'id' });
+    };
+    req.onsuccess = function () { idbDb = req.result; resolve(idbDb); };
+    req.onerror = function () { reject(req.error || new Error('idb open failed')); };
+  });
+}
+function idbPut(store, value) {
+  return idbOpen().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      const tx = db.transaction(store, 'readwrite');
+      tx.objectStore(store).put(value);
+      tx.oncomplete = function () { resolve(); };
+      tx.onerror = function () { reject(tx.error || new Error('idb put failed')); };
+    });
+  });
+}
+function idbGet(store, key) {
+  return idbOpen().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      const req = db.transaction(store, 'readonly').objectStore(store).get(key);
+      req.onsuccess = function () { resolve(req.result || null); };
+      req.onerror = function () { reject(req.error || new Error('idb get failed')); };
+    });
+  });
+}
+
+/* ---------------- Render: hero, launches, projects, services ---------------- */
+let activeFilter = 'All';
+function renderHeroStats() {
+  const el = $('#heroStats');
+  if (!el) return;
+  const live = PROJECTS.filter(function (p) { return !!p.url; }).length;
+  const soon = PROJECTS.length - live;
+  el.innerHTML = '<span><strong>' + live + '</strong> ' + esc(t('projects live')) + '</span>' +
+    '<span><strong>' + soon + '</strong> ' + esc(t('coming soon')) + '</span>' +
+    '<span><strong>' + PROJECTS.length + '</strong> ' + esc(t('Projects')) + '</span>';
+  const pc = $('#projectCount');
+  if (pc) pc.textContent = live + ' ' + t('projects live') + ' · ' + soon + ' ' + t('coming soon');
+}
+function renderLaunches() {
+  const list = $('#launchList');
+  if (!list) return;
+  list.innerHTML = LAUNCHES.map(function (l) {
+    return '<div class="launch-item"><span class="launch-dot" aria-hidden="true"></span>' +
+      '<div class="launch-body"><div class="launch-top"><span class="launch-name">' + esc(l.app) + '</span>' +
+      '<span class="launch-ver">' + esc(l.ver) + '</span>' +
+      '<span class="launch-date">' + esc(l.date) + '</span></div>' +
+      '<p class="launch-note">' + esc(t(l.note)) + '</p></div></div>';
+  }).join('');
+}
+function renderFilters() {
+  const row = $('#filterRow');
+  if (!row) return;
+  row.innerHTML = FILTERS.map(function (f) {
+    return '<button type="button" class="chip' + (f === activeFilter ? ' on' : '') + '" data-filter="' + esc(f) + '">' + esc(t(f)) + '</button>';
+  }).join('');
+}
+function projectCard(p) {
+  const foot = p.url
+    ? '<a class="btn ghost small" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(t('Open')) + '</a>'
+    : '<span class="soon-badge">' + esc(t('Coming soon')) + '</span>';
+  return '<article class="card project-card">' +
+    '<div class="project-top"><span class="project-name">' + esc(p.name) + '</span>' +
+    '<span class="tag">' + esc(t(p.cat)) + '</span></div>' +
+    '<p class="project-desc">' + esc(t(p.desc)) + '</p>' +
+    '<div class="project-foot">' + foot + '</div></article>';
+}
+function renderProjects() {
+  const grid = $('#projectGrid');
+  if (!grid) return;
+  const shown = activeFilter === 'All' ? PROJECTS : PROJECTS.filter(function (p) { return p.cat === activeFilter; });
+  if (!shown.length) {
+    grid.innerHTML = '<div class="card empty-state">' + esc(t('No projects in this category yet.')) + '</div>';
+    return;
+  }
+  grid.innerHTML = shown.map(projectCard).join('');
+}
+const SERVICE_ICONS = {
+  web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>',
+  game: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r="0.6" fill="currentColor"/><circle cx="17.8" cy="13.5" r="0.6" fill="currentColor"/></svg>',
+  shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1.2 12.2a1.5 1.5 0 0 1-1.5 1.8H6.3a1.5 1.5 0 0 1-1.5-1.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>',
+  study: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+  biz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4"/><path d="M12 13V7"/><path d="M17 11V5"/></svg>'
+};
+function renderServices() {
+  const list = $('#serviceList');
+  if (!list) return;
+  list.innerHTML = SERVICES.map(function (s) {
+    return '<div class="service-item"><span class="service-ico" aria-hidden="true">' + (SERVICE_ICONS[s.icon] || '') + '</span>' +
+      '<div><strong>' + esc(t(s.name)) + '</strong><span>' + esc(t(s.desc)) + '</span></div></div>';
+  }).join('');
+}
+
+/* ---------------- Render: terms, cookies, patch notes, version ---------------- */
+function renderTerms() {
+  const body = $('#termsBody');
+  if (body) body.innerHTML = TERMS_SECTIONS.map(function (s) { return '<h2>' + esc(t(s.h)) + '</h2><p>' + esc(t(s.p)) + '</p>'; }).join('');
+  const cb = $('#cookiesBody');
+  if (cb) cb.innerHTML = COOKIES_SECTIONS.map(function (s) { return '<h2>' + esc(t(s.h)) + '</h2><p>' + esc(t(s.p)) + '</p>'; }).join('');
+}
+function renderCookies() { renderTerms(); }
+function renderPatchNotes() {
+  const el = $('#patchNotesList');
+  if (!el) return;
+  const vers = Object.keys(WHATS_NEW).sort(function (a, b) { return b.localeCompare(a, undefined, { numeric: true }); });
+  el.innerHTML = '<div class="pn-timeline">' + vers.map(function (v, i) {
+    return '<div class="pn-item' + (i === 0 ? ' latest' : '') + '">' +
+      '<span class="pn-dot" aria-hidden="true"></span>' +
+      '<div class="pn-head"><span class="pn-ver">v' + esc(v) + '</span>' +
+      (i === 0 ? '<span class="pn-latest">' + esc(t('Latest')) + '</span>' : '') +
+      '<span class="pn-date">' + esc(PATCH_DATES[v] || '') + '</span></div>' +
+      '<ul class="pn-bullets">' +
+      (WHATS_NEW[v] || []).map(function (b) { return '<li>' + esc(t(b)) + '</li>'; }).join('') + '</ul></div>';
+  }).join('') + '</div>';
+}
+function renderVersion() {
+  const f = $('#footerVersion');
+  if (f) f.textContent = 'HEZ:LAB v' + APP_VERSION;
+}
+
+/* ---------------- Router ---------------- */
+const ROUTES = ['home', 'patchnotes', 'terms', 'cookies'];
+function route() {
+  const hash = (location.hash || '#home').replace(/^#/, '');
+  let name = hash;
+  let scrollTo = null;
+  if (hash === 'support' || hash === 'projects') { name = 'home'; scrollTo = hash === 'support' ? '#supportSection' : '#projects'; }
+  if (ROUTES.indexOf(name) < 0) name = 'home';
+  $$('.view').forEach(function (v) { v.classList.toggle('active', v.id === 'view-' + name); });
+  window.scrollTo(0, 0);
+  if (name === 'patchnotes') renderPatchNotes();
+  if (scrollTo) {
+    setTimeout(function () {
+      const el = document.querySelector(scrollTo);
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }
+}
+
+/* ---------------- What's New ---------------- */
+function openWhatsNew(vers) {
+  const list = vers && vers.length ? vers : [APP_VERSION];
+  const title = $('#wnTitleText');
+  if (title) title.textContent = 'HEZ:LAB v' + list[0] + ' · ' + t('What\u2019s New');
+  const ul = $('#wnList');
+  if (ul) ul.innerHTML = list.map(function (v) { return (WHATS_NEW[v] || []).map(function (b) { return '<li>' + esc(t(b)) + '</li>'; }).join(''); }).join('');
+  const modal = $('#whatsNewModal');
+  if (modal) modal.classList.remove('hidden');
+}
+function closeWhatsNew() {
+  const modal = $('#whatsNewModal');
+  if (modal) modal.classList.add('hidden');
+  settings.lastSeenVersion = APP_VERSION;
+  saveSettingsNow();
+}
+function maybeShowWhatsNew() {
+  if (settings.lastSeenVersion !== APP_VERSION && WHATS_NEW[APP_VERSION]) {
+    openWhatsNew([APP_VERSION]);
+  }
+}
+
+/* ---------------- Terms gate ---------------- */
+function showTermsGate() {
+  if (settings.termsAccepted && settings.termsVersion === TERMS_VERSION) return false;
+  const gate = $('#termsGate');
+  if (gate) gate.classList.remove('hidden');
+  return true;
+}
+function acceptTerms() {
+  settings.termsAccepted = true;
+  settings.termsVersion = TERMS_VERSION;
+  saveSettingsNow();
+  const gate = $('#termsGate');
+  if (gate) gate.classList.add('hidden');
+  maybeShowWhatsNew();
+}
+
+/* ---------------- Contact ---------------- */
+function openContact(prefill) {
+  const q = $('#contactQuestion');
+  if (q && prefill) q.value = t('Hi, I would like to request an app: ');
+  if (location.hash !== '#home' && location.hash !== '#support' && location.hash !== '#projects') location.hash = '#home';
+  route();
+  setTimeout(function () {
+    const sec = $('#supportSection');
+    if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (q) q.focus();
+  }, 80);
+}
+function sendContact(e) {
+  if (e) e.preventDefault();
+  const name = ($('#contactName').value || '').trim();
+  const q = ($('#contactQuestion').value || '').trim();
+  if (!q) { toast(t('Please write your question first.')); return; }
+  const text = (name ? name + ': ' : '') + q;
+  toast(t('Opening Telegram...'));
+  window.open('https://t.me/henzofflimits?text=' + encodeURIComponent(text), '_blank');
+}
+
+/* ---------------- Coffee ---------------- */
+const COFFEE_KEY = 'hez_lab_coffees';
+let coffeeShotFile = null;
+function loadCoffees() {
+  try { return JSON.parse(localStorage.getItem(COFFEE_KEY) || '[]'); } catch (e) { return []; }
+}
+function saveCoffees(list) {
+  try { localStorage.setItem(COFFEE_KEY, JSON.stringify(list)); } catch (e) {}
+}
+function fmtDate(ts) {
+  try { return new Date(ts).toLocaleDateString(settings.lang === 'my' ? 'my-MM' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; }
+}
+function renderCoffees() {
+  const wrap = $('#coffeeList');
+  if (!wrap) return;
+  const list = loadCoffees().slice().sort(function (a, b) { return (b.date || 0) - (a.date || 0); });
+  if (!list.length) {
+    wrap.innerHTML = '<p class="note">' + esc(t('No coffees yet. Buy the creator a cup to see it here.')) + '</p>';
+    return;
+  }
+  wrap.innerHTML = list.map(function (c) {
+    const amt = c.amount ? Number(c.amount).toLocaleString('en-US') + ' MMK' : '';
+    return '<div class="coffee-row">' +
+      '<img class="coffee-thumb hidden" data-thumb="' + esc(c.id) + '" alt="">' +
+      '<div class="coffee-meta"><strong>' + esc(c.name || 'Coffee') + '</strong>' +
+      '<span>' + esc(fmtDate(c.date)) + (amt ? ' · ' + esc(amt) : '') + '</span></div></div>';
+  }).join('');
+  list.forEach(function (c) {
+    if (!c.hasShot) return;
+    idbGet('coffees', c.id).then(function (rec) {
+      if (!rec || !rec.blob) return;
+      const url = safeObjectURL(rec.blob);
+      if (!url) return;
+      const img = wrap.querySelector('[data-thumb="' + c.id + '"]');
+      if (img) { img.src = url; img.classList.remove('hidden'); }
+    }).catch(function () {});
+  });
+}
+function submitCoffee(e) {
+  if (e) e.preventDefault();
+  if (!coffeeShotFile) { toast(t('Choose a screenshot first.')); return; }
+  const name = ($('#coffeeName').value || '').trim();
+  const amount = ($('#coffeeAmount').value || '').trim();
+  const formCard = $('#coffeeFormCard'), brewCard = $('#coffeeBrewingCard'), thanksCard = $('#coffeeThanksCard');
+  if (formCard) formCard.classList.add('hidden');
+  if (thanksCard) thanksCard.classList.add('hidden');
+  if (brewCard) brewCard.classList.remove('hidden');
+  const id = uid();
+  const rec = { id: id, name: name, amount: amount ? Number(amount) : 0, date: Date.now(), hasShot: true };
+  const list = loadCoffees();
+  list.push(rec);
+  saveCoffees(list);
+  idbPut('coffees', { id: id, blob: coffeeShotFile }).catch(function () {});
+  setTimeout(function () {
+    if (brewCard) brewCard.classList.add('hidden');
+    if (thanksCard) thanksCard.classList.remove('hidden');
+    renderCoffees();
+    toast(t('Coffee saved. Thank you!'));
+  }, 1800);
+}
+
+/* ---------------- Maintenance timer ---------------- */
+function startMaintenanceTimer() {
+  const el = $('#maintenanceTimer');
+  if (!el) return;
+  let left = 600, iv = null;
+  const tick = function () {
+    if (left <= 0) {
+      el.textContent = t('Almost done, checking...');
+      el.classList.add('checking');
+      clearInterval(iv);
+      setTimeout(function () { location.reload(); }, 3000);
+      return;
+    }
+    const m = Math.floor(left / 60), s = left % 60;
+    el.textContent = t('Back in about') + ' ' + m + ':' + String(s).padStart(2, '0');
+    left--;
+  };
+  tick();
+  iv = setInterval(tick, 1000);
+}
+
+/* ---------------- Lofi while you wait (maintenance screen) ---------------- */
+let lofiIndex = 0, lofiErrs = 0;
+function lofiLoad(i) {
+  const a = $('#lofiAudio'), n = $('#lofiTrackName');
+  if (!a) return;
+  lofiIndex = ((i % LOFI_TRACKS.length) + LOFI_TRACKS.length) % LOFI_TRACKS.length;
+  const tr = LOFI_TRACKS[lofiIndex];
+  if (a.getAttribute('src') !== tr.url) a.setAttribute('src', tr.url);
+  if (n) n.textContent = tr.title + ' · ' + tr.artist;
+}
+function lofiPlay() {
+  const a = $('#lofiAudio');
+  if (!a) return;
+  const p = a.play();
+  if (p && p.catch) p.catch(function () { /* autoplay blocked until a tap */ });
+}
+function lofiUpdateBtn(playing) {
+  const btn = $('#lofiPlayBtn');
+  if (!btn) return;
+  btn.innerHTML = playing
+    ? '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+    : '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+}
+function initLofi() {
+  const a = $('#lofiAudio'), playBtn = $('#lofiPlayBtn'), nextBtn = $('#lofiNextBtn');
+  if (!a || !playBtn) return;
+  a.volume = 0.7;
+  lofiLoad(0);
+  playBtn.addEventListener('click', function () { if (a.paused) lofiPlay(); else a.pause(); });
+  if (nextBtn) nextBtn.addEventListener('click', function () { lofiLoad(lofiIndex + 1); lofiPlay(); });
+  a.addEventListener('play', function () { lofiUpdateBtn(true); });
+  a.addEventListener('pause', function () { lofiUpdateBtn(false); });
+  a.addEventListener('playing', function () { lofiErrs = 0; });
+  a.addEventListener('ended', function () { lofiLoad(lofiIndex + 1); lofiPlay(); });
+  a.addEventListener('error', function () {
+    lofiErrs++;
+    if (lofiErrs >= LOFI_TRACKS.length) { const n = $('#lofiTrackName'); if (n) n.textContent = t('Music unavailable right now'); return; }
+    lofiLoad(lofiIndex + 1); lofiPlay();
+  });
+  lofiPlay();
+}
+
+/* ---------------- Init ---------------- */
+function init() {
+  applyTheme();
+  applyLang(settings.lang, MAINTENANCE);
+  renderVersion();
+  renderPatchNotes();
+  if (MAINTENANCE) {
+    const ms = $('#maintenanceScreen');
+    if (ms) { ms.classList.remove('hidden'); ms.setAttribute('aria-hidden', 'false'); }
+    startMaintenanceTimer();
+    initLofi();
+    return;
+  }
+  route();
+  window.addEventListener('hashchange', route);
+  $('#themeBtn').addEventListener('click', function () {
+    settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+  });
+  $$('#langSeg button').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+  });
+  $('#filterRow').addEventListener('click', function (e) {
+    const chip = e.target.closest('[data-filter]');
+    if (!chip) return;
+    activeFilter = chip.getAttribute('data-filter');
+    renderFilters();
+    renderProjects();
+  });
+  $('#browseBtn').addEventListener('click', function (e) {
+    e.preventDefault();
+    location.hash = '#projects';
+    route();
+  });
+  $('#requestBtn').addEventListener('click', function () { openContact(true); });
+  $('#heroRequestBtn').addEventListener('click', function () { openContact(true); });
+  $('#contactForm').addEventListener('submit', sendContact);
+  $('#whatsNewLink').addEventListener('click', function (e) { e.preventDefault(); openWhatsNew([APP_VERSION]); });
+  $('#wnCloseBtn').addEventListener('click', closeWhatsNew);
+  $('#whatsNewModal').addEventListener('click', function (e) { if (e.target === this) closeWhatsNew(); });
+  $('#termsGateAgree').addEventListener('click', acceptTerms);
+  $('#termsGateDecline').addEventListener('click', function () {
+    $('#termsGateMain').classList.add('hidden');
+    $('#termsGateDeclined').classList.remove('hidden');
+  });
+  $('#termsGateReview').addEventListener('click', function () {
+    $('#termsGateDeclined').classList.add('hidden');
+    $('#termsGateMain').classList.remove('hidden');
+  });
+  $('#termsGateLink').addEventListener('click', function () {
+    const gate = $('#termsGate');
+    if (gate) gate.classList.add('hidden');
+  });
+  const shotBtn = $('#coffeeShotBtn'), shotInput = $('#coffeeShot');
+  if (shotBtn && shotInput) {
+    shotBtn.addEventListener('click', function () { shotInput.click(); });
+    shotInput.addEventListener('change', function () {
+      const f = shotInput.files && shotInput.files[0];
+      const nameEl = $('#coffeeShotName'), prev = $('#coffeeShotPreview');
+      if (!f) return;
+      coffeeShotFile = f;
+      if (nameEl) nameEl.textContent = f.name;
+      if (prev) {
+        prev.innerHTML = '';
+        const url = safeObjectURL(f);
+        if (url) {
+          const img = document.createElement('img');
+          img.alt = 'Payment screenshot preview';
+          img.src = url;
+          prev.appendChild(img);
+        }
+        prev.classList.remove('hidden');
+      }
+    });
+  }
+  $('#coffeeForm').addEventListener('submit', submitCoffee);
+  $('#coffeeAgainBtn').addEventListener('click', function () {
+    const thanksCard = $('#coffeeThanksCard'), formCard = $('#coffeeFormCard');
+    if (thanksCard) thanksCard.classList.add('hidden');
+    if (formCard) formCard.classList.remove('hidden');
+    coffeeShotFile = null;
+    const shotInput2 = $('#coffeeShot');
+    if (shotInput2) shotInput2.value = '';
+    const nameEl = $('#coffeeShotName'), prev = $('#coffeeShotPreview');
+    if (nameEl) nameEl.textContent = t('No file chosen');
+    if (prev) { prev.innerHTML = ''; prev.classList.add('hidden'); }
+    const form = $('#coffeeForm');
+    if (form) form.reset();
+  });
+  const bf = $('#bootBarFill');
+  if (bf) {
+    setTimeout(function () { bf.style.width = '60%'; }, 150);
+    setTimeout(function () { bf.style.width = '100%'; }, 900);
+  }
+  const gated = showTermsGate();
+  if (!gated) maybeShowWhatsNew();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
