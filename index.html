@@ -795,11 +795,14 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 'use strict';
 /* Rule for future updates: bump APP_VERSION on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
 /* Version rule: bump the version on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
-const APP_VERSION = '1.0.12';
+const APP_VERSION = '1.0.13';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
 const MAINTENANCE = false;
 const WHATS_NEW = {
+  '1.0.13': [
+    'NES:Conquest joins HEZ:LAB: grand strategy, hand-drawn maps, Tericium.'
+  ],
   '1.0.12': [
     'NES:Sudoku v1.4.0: number fonts, hand-drawn and five more styles.'
   ],
@@ -851,6 +854,7 @@ const WHATS_NEW = {
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
 const PATCH_DATES = {
+  '1.0.13': '10 Dec 2026',
   '1.0.12': '10 Dec 2026',
   '1.0.11': '10 Dec 2026',
   '1.0.10': '10 Dec 2026',
@@ -873,7 +877,7 @@ const LOFI_TRACKS = [
   { title: 'Lofi Music', artist: 'BLESKSOUND', url: 'https://cdn.pixabay.com/download/audio/2026/11/29/audio_485b046643.mp3?filename=blesksound-lofi-music-643774.mp3' }
 ];
 
-/* NES apps only: the nine NES apps, every URL curl-checked live on 10 Dec 2026. */
+/* NES apps only: the ten NES apps, every URL curl-checked live on 10 Dec 2026. */
 const PROJECTS = [
   { name: 'NES Digital Hub', url: 'https://nes-digital-hub.vercel.app', cat: 'Shop', logo: 'logo-red.png', desc: 'A digital shop in MMK: subscriptions, gift cards, and game top-ups, ordered on Telegram. Browse 12 products, from Spotify and Canva to MLBB diamonds, with membership tiers Normal, Gold, and Emerald. A built-in music player plays the NES playlist while you shop.' },
   { name: 'NES Tools', url: 'https://nes-tools-app.vercel.app', cat: 'Tools', logo: 'logo-red.png', icon: 'wrench', color: '#dc2626', desc: 'Five free on-device tools in one app: Downloader, Media Player, Fonts, PDF Viewer, and Notes. Download files, play your media, turn text into font art, read PDFs, and write notes, all without an account. Your files stay on your device.' },
@@ -883,12 +887,14 @@ const PROJECTS = [
   { name: 'NES:Blocks', url: 'https://nes-blocks.vercel.app', cat: 'Games', logo: 'logo-orange.png', icon: 'blocks', color: '#f97316', desc: 'A Block Blast puzzle game with infinite levels: place three pieces at a time and clear rows and columns to reach the target score. From level 21 the game gets harder, with faster-rising targets, a board that grows every 15 levels, and trickier pieces. Earn XP, unlock board themes, and take the daily challenge.' },
   { name: 'NES:Chess', url: 'https://nes-chess.vercel.app', cat: 'Games', logo: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20fill%3D%22%23111827%22%20d%3D%22M14%2018%20L18%208%20L20%204%20L23%208%20L26%207%20L30%2013%20L32%2020%20L33%2035%20L22%2035%20L20%2027%20L16%2023%20L14%2018%20Z%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2240%22%20width%3D%2232%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23111827%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2235%22%20width%3D%2224%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23111827%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2213%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E', icon: 'knight', color: '#111827', desc: 'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.' },
   { name: 'NES:Guess', url: 'https://nes-guess.vercel.app', cat: 'Games', logo: 'logo-teal.png', icon: 'word', color: '#0d9488', desc: 'A word guessing game: guess the hidden word in 6 tries. Play the Daily Word, or guess unlimited words, with hints, streaks, and medals to earn.' },
-  { name: 'NES:Cards', url: 'https://nes-cards.vercel.app', cat: 'Games', logo: 'logo-gold.png', icon: 'cards', color: '#b45309', desc: 'Five card games in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire. Play against bots or friends online, with 3D cards, chip stacks, and medals to earn.' }
+  { name: 'NES:Cards', url: 'https://nes-cards.vercel.app', cat: 'Games', logo: 'logo-gold.png', icon: 'cards', color: '#b45309', desc: 'Five card games in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire. Play against bots or friends online, with 3D cards, chip stacks, and medals to earn.' },
+  { name: 'NES:Conquest', url: 'https://nes-conquest.vercel.app', cat: 'Games', logo: 'logo-violet.png', icon: 'map', color: '#7c3aed', desc: 'A real-time grand strategy game: pick one of five factions, command your forces across hand-drawn maps, and fight for Tericium. Play against bots now, with online matches by shared code coming soon, and 20 medals to earn.' }
 ];
 const FILTERS = ['All', 'Shop', 'Tools', 'Games', 'Finance', 'Mindfulness'];
 
 /* New app launches, newest first. Add one entry per launch. */
 const LAUNCHES = [
+  { app: 'NES:Conquest', ver: 'v1.1.0', date: '10 Dec 2026', note: 'A new grand strategy game joins the family: pick a faction, command your forces across hand-drawn maps, and fight for Tericium. Opening cutscene plays once on first run.' },
   { app: 'NES:Sudoku', ver: 'v1.4.0', date: '10 Dec 2026', note: 'Choose your number font: hand-drawn numbers and five other styles for the board, notes, and number buttons.' },
   { app: 'NES:Cards', ver: 'v1.1.0', date: '10 Dec 2026', note: 'Smoother play, redesigned face cards, a detailed casino table, background casino sound, a 10-minute chip recharge, and 1500 chips for a coffee donation.' },
   { app: 'NES:Guess', ver: 'v1.1.0', date: '10 Dec 2026', note: 'Harder words, a full-board crossword mode with a Daily Board, and 16 medals to earn.' },
@@ -1049,6 +1055,9 @@ const I18N_EN = {
   'Choose your number font: hand-drawn numbers and five other styles for the board, notes, and number buttons.': 'Choose your number font: hand-drawn numbers and five other styles for the board, notes, and number buttons.',
   'NES:Cards v1.1.0: smoother play, new cards and table, chip recharge and coffee chips.': 'NES:Cards v1.1.0: smoother play, new cards and table, chip recharge and coffee chips.',
   'NES:Sudoku v1.4.0: number fonts, hand-drawn and five more styles.': 'NES:Sudoku v1.4.0: number fonts, hand-drawn and five more styles.',
+  'A real-time grand strategy game: pick one of five factions, command your forces across hand-drawn maps, and fight for Tericium. Play against bots now, with online matches by shared code coming soon, and 20 medals to earn.': 'A real-time grand strategy game: pick one of five factions, command your forces across hand-drawn maps, and fight for Tericium. Play against bots now, with online matches by shared code coming soon, and 20 medals to earn.',
+  'A new grand strategy game joins the family: pick a faction, command your forces across hand-drawn maps, and fight for Tericium. Opening cutscene plays once on first run.': 'A new grand strategy game joins the family: pick a faction, command your forces across hand-drawn maps, and fight for Tericium. Opening cutscene plays once on first run.',
+  'NES:Conquest joins HEZ:LAB: grand strategy, hand-drawn maps, Tericium.': 'NES:Conquest joins HEZ:LAB: grand strategy, hand-drawn maps, Tericium.',
   'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'Navigation now works on iPad and desktop, and the header shows the full name on phones.',
   'Navigation on every screen size, so Settings and Card design are always one tap away.': 'Navigation on every screen size, so Settings and Card design are always one tap away.',
   'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.': 'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.',
@@ -1208,6 +1217,9 @@ const I18N_MY = {
   'Choose your number font: hand-drawn numbers and five other styles for the board, notes, and number buttons.': 'သင့်နံပါတ်ဖောင့်ကို ရွေးချယ်ပါ။ လက်ဖြင့် ရေးဆွဲထားသော နံပါတ်များနှင့် ဘုတ်၊ မှတ်စုများနှင့် နံပါတ်ခလုတ်များအတွက် အခြား စတိုင် ၅ ခု ပါဝင်သည်။',
   'NES:Cards v1.1.0: smoother play, new cards and table, chip recharge and coffee chips.': 'NES:Cards v1.1.0: ပိုမိုချောမွေ့သော ကစားနည်း၊ ကတ်နှင့် စားပွဲအသစ်၊ ချစ်ပ် ပြန်ဖြည့်ပေးခြင်းနှင့် ကော်ဖီ ချစ်ပ်များ။',
   'NES:Sudoku v1.4.0: number fonts, hand-drawn and five more styles.': 'NES:Sudoku v1.4.0: နံပါတ်ဖောင့်များ၊ လက်ဖြင့် ရေးဆွဲထားသော စတိုင်နှင့် အခြား စတိုင် ၅ ခု ပါဝင်သည်။',
+  'A real-time grand strategy game: pick one of five factions, command your forces across hand-drawn maps, and fight for Tericium. Play against bots now, with online matches by shared code coming soon, and 20 medals to earn.': 'အချိန်နှင့်တစ်ပြေးညီ မဟာဗျူဟာ ဂိမ်း: အဖွဲ့ ၅ ခုထဲမှ တစ်ခုကို ရွေးချယ်ပါ၊ လက်ဖြင့် ရေးဆွဲထားသော မြေပုံများပေါ်တွင် သင့်တပ်များကို ကွပ်ကဲပါ၊ Tericium အတွက် တိုက်ခိုက်ပါ။ ယခု ဘော့များနှင့် ကစားနိုင်ပြီး၊ မျှဝေထားသော ကုဒ်ဖြင့် အွန်လိုင်း ပွဲများ မကြာမီ လာမည်၊ ဆုတံဆိပ် ၂၀ ရယူနိုင်သည်။',
+  'A new grand strategy game joins the family: pick a faction, command your forces across hand-drawn maps, and fight for Tericium. Opening cutscene plays once on first run.': 'မဟာဗျူဟာ ဂိမ်း အသစ် မိသားစုထဲ ဝင်လာပါပြီ: အဖွဲ့တစ်ခုကို ရွေးချယ်ပါ၊ လက်ဖြင့် ရေးဆွဲထားသော မြေပုံများပေါ်တွင် သင့်တပ်များကို ကွပ်ကဲပါ၊ Tericium အတွက် တိုက်ခိုက်ပါ။ အဖွင့်ဇာတ်လမ်းကို ပထမအကြိမ်ဖွင့်ချိန်တွင် တစ်ကြိမ်သာ ပြသသည်။',
+  'NES:Conquest joins HEZ:LAB: grand strategy, hand-drawn maps, Tericium.': 'NES:Conquest က HEZ:LAB ထဲ ဝင်လာပါပြီ: မဟာဗျူဟာ၊ လက်ဖြင့် ရေးဆွဲထားသော မြေပုံများ၊ Tericium။',
   'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'iPad နှင့် ကွန်ပျူတာတွင် လမ်းညွှန်မှု အလုပ်လုပ်ပြီး ဖုန်းတွင် ခေါင်းစဉ်အမည်အပြည့်အစုံကို ပြသည်။',
   'Navigation on every screen size, so Settings and Card design are always one tap away.': 'မျက်နှာပြင်အရွယ်အစားတိုင်းတွင် လမ်းညွှန်မှု ရှိပြီး Settings နှင့် Card design ကို တစ်ချက်နှိပ်ရုံဖြင့် ရောက်နိုင်သည်။',
   'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.': 'ပိုမိုသန့်ရှင်းသော ဒီဇိုင်းစနစ်၊ အသက်ရှူနေသော ကြာပန်းသူငယ်ချင်းနှင့် ကိုယ်ပိုင်ဟန်ပါသော အပြင်အဆင် 6 ခု။',
@@ -1399,7 +1411,8 @@ const APP_ICONS = {
   blocks: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
   knight: '<svg viewBox="0 0 48 48" fill="currentColor" stroke="none" aria-hidden="true"><path d="M14 18 L18 8 L20 4 L23 8 L26 7 L30 13 L32 20 L33 35 L22 35 L20 27 L16 23 L14 18 Z"/><rect x="8" y="40" width="32" height="4" rx="2"/><rect x="12" y="35" width="24" height="4" rx="2"/><circle cx="20" cy="13" r="1.8" fill="#fff"/></svg>',
   word: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><rect x="7.5" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/><rect x="11" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/><rect x="14.5" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/></svg>',
-  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="12" height="16" rx="2" transform="rotate(7 14.5 10.5)"/><rect x="3.5" y="5.5" width="12" height="16" rx="2" fill="#fff"/><rect x="7.7" y="11.7" width="3.6" height="3.6" rx="0.5" transform="rotate(45 9.5 13.5)" fill="currentColor" stroke="none"/></svg>'
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="12" height="16" rx="2" transform="rotate(7 14.5 10.5)"/><rect x="3.5" y="5.5" width="12" height="16" rx="2" fill="#fff"/><rect x="7.7" y="11.7" width="3.6" height="3.6" rx="0.5" transform="rotate(45 9.5 13.5)" fill="currentColor" stroke="none"/></svg>',
+  map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>'
 };
 function projectCard(p) {
   const foot = p.url
