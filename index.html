@@ -244,27 +244,38 @@ textarea.input { resize: vertical; min-height: 110px; }
 .hero-stats { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
 .hero-stats strong { color: var(--ink); font-family: var(--font-head); }
 
-/* ---------- Launches ---------- */
-.launch-list { display: flex; flex-direction: column; }
-.launch-item {
-  display: flex; gap: 12px; padding: 14px 4px;
-  border-bottom: 1px solid var(--line); align-items: flex-start;
-}
-.launch-item:last-child { border-bottom: 0; }
+/* ---------- Launches timeline ---------- */
+.launch-list { position: relative; margin-left: 8px; padding-left: 24px; border-left: 1px solid var(--line-strong); }
+.launch-item { position: relative; padding-bottom: 24px; }
+.launch-item:last-child { padding-bottom: 0; }
 .launch-dot {
-  width: 10px; height: 10px; border-radius: 50%; background: var(--blue);
-  flex-shrink: 0; margin-top: 6px; box-shadow: 0 0 0 4px var(--blue-soft);
+  position: absolute; left: -30px; top: 5px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--muted);
 }
-.launch-body { flex: 1; min-width: 0; }
-.launch-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
-.launch-name { font-family: var(--font-head); font-weight: 700; font-size: 16px; }
+.launch-item.latest .launch-dot { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
+.launch-body { min-width: 0; }
+.launch-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
+.launch-name { font-family: var(--font-head); font-weight: 700; font-size: 17px; }
 .launch-ver {
   font-size: 12.5px; font-weight: 700; color: var(--blue-dark);
   background: var(--blue-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap;
 }
 html.dark .launch-ver { color: var(--blue); }
-.launch-date { font-size: 13px; color: var(--muted); white-space: nowrap; }
-.launch-note { color: var(--muted); margin-top: 2px; }
+.launch-latest {
+  font-size: 12px; font-weight: 700; color: #fff;
+  background: var(--blue); border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+.launch-date {
+  font-size: 12.5px; font-weight: 600; color: var(--muted);
+  background: var(--surface-3); border-radius: 999px; padding: 2px 9px; white-space: nowrap;
+}
+.launch-bullets { list-style: none; }
+.launch-bullets li { position: relative; padding-left: 16px; margin-top: 4px; color: var(--muted); }
+.launch-bullets li::before {
+  content: ""; position: absolute; left: 0; top: 9px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+}
 
 /* ---------- About ---------- */
 .about-card { padding: 20px; }
@@ -752,11 +763,14 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 'use strict';
 /* Rule for future updates: bump APP_VERSION on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
 /* Version rule: bump the version on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
-const APP_VERSION = '1.0.3';
+const APP_VERSION = '1.0.4';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
 const MAINTENANCE = false;
 const WHATS_NEW = {
+  '1.0.4': [
+    'Launch feed is now a timeline: a dot per update, with the latest launch marked.'
+  ],
   '1.0.3': [
     'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.',
     'NES:Blocks card now describes infinite levels and the harder game.'
@@ -779,6 +793,7 @@ const WHATS_NEW = {
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
 const PATCH_DATES = {
+  '1.0.4': '10 Dec 2026',
   '1.0.3': '10 Dec 2026',
   '1.0.2': '10 Dec 2026',
   '1.0.1': '10 Dec 2026',
@@ -929,6 +944,7 @@ const I18N_EN = {
   'A Block Blast puzzle game with infinite levels: place three pieces at a time and clear rows and columns to reach the target score. From level 21 the game gets harder, with faster-rising targets, a board that grows every 15 levels, and trickier pieces. Earn XP, unlock board themes, and take the daily challenge.': 'A Block Blast puzzle game with infinite levels: place three pieces at a time and clear rows and columns to reach the target score. From level 21 the game gets harder, with faster-rising targets, a board that grows every 15 levels, and trickier pieces. Earn XP, unlock board themes, and take the daily challenge.',
   'Launch feed updated: NES:Sudoku v1.2.0 with infinite levels and NES:Focus v1.1.2 with the Calm songs fix.': 'Launch feed updated: NES:Sudoku v1.2.0 with infinite levels and NES:Focus v1.1.2 with the Calm songs fix.',
   'Sudoku and Focus cards now describe the new versions.': 'Sudoku and Focus cards now describe the new versions.',
+  'Launch feed is now a timeline: a dot per update, with the latest launch marked.': 'Launch feed is now a timeline: a dot per update, with the latest launch marked.',
   'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.': 'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.',
   'NES:Blocks card now describes infinite levels and the harder game.': 'NES:Blocks card now describes infinite levels and the harder game.',
   'Infinite levels now, with a paged level list, jump to any level, and try-app prompts on the win screen.': 'Infinite levels now, with a paged level list, jump to any level, and try-app prompts on the win screen.',
@@ -1064,6 +1080,7 @@ const I18N_MY = {
   'A Block Blast puzzle game with infinite levels: place three pieces at a time and clear rows and columns to reach the target score. From level 21 the game gets harder, with faster-rising targets, a board that grows every 15 levels, and trickier pieces. Earn XP, unlock board themes, and take the daily challenge.': 'အဆင့် အကန့်အသတ်မရှိ ပါသော Block Blast ပဟေဠိဂိမ်း။ အကွက်သုံးခုကို တစ်ခါတည်း ချပြီး အတန်းနှင့် ကော်လံများကို ရှင်းကာ ပစ်မှတ်အမှတ်ကို ရယူပါ။ အဆင့် 21 မှ စ၍ ဂိမ်းက ပိုခက်လာပြီး ပစ်မှတ်များ ပိုမြန်စွာ တက်လာကာ ဘုတ်သည် အဆင့် 15 တိုင်းတွင် ကြီးလာပြီး အကွက်များ ပိုခက်လာသည်။ XP ရယူပါ၊ ဘုတ်အပြင်အဆင်များ ဖွင့်ပါ၊ နေ့စဉ် စိန်ခေါ်မှုကို ယူပါ။',
   'Launch feed updated: NES:Sudoku v1.2.0 with infinite levels and NES:Focus v1.1.2 with the Calm songs fix.': 'ထုတ်ဝေမှု စာရင်းကို အပ်ဒိတ်လုပ်ထားသည်။ NES:Sudoku v1.2.0 တွင် အဆင့် အကန့်အသတ်မရှိ ပါဝင်ပြီး NES:Focus v1.1.2 တွင် Calm songs ပြင်ဆင်မှု ပါဝင်သည်။',
   'Sudoku and Focus cards now describe the new versions.': 'Sudoku နှင့် Focus ကတ်များတွင် ဗားရှင်းအသစ်များကို ဖော်ပြထားသည်။',
+  'Launch feed is now a timeline: a dot per update, with the latest launch marked.': 'ထုတ်ဝေမှု စာရင်းကို timeline ပုံစံဖြင့် ပြသထားသည်။ အပ်ဒိတ်တစ်ခုချင်းစီတွင် အစက်ပါဝင်ပြီး အသစ်ဆုံး ထုတ်ဝေမှုကို အမှတ်အသားပြုထားသည်။',
   'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.': 'ထုတ်ဝေမှု စာရင်းကို အပ်ဒိတ်လုပ်ထားသည်။ NES:Blocks v1.1.0 တွင် အဆင့် အကန့်အသတ်မရှိ ပါဝင်ပြီး အဆင့် 21 မှ စ၍ ပိုခက်သော ကစားဟန်ပါဝင်သည်။',
   'NES:Blocks card now describes infinite levels and the harder game.': 'NES:Blocks ကတ်တွင် အဆင့် အကန့်အသတ်မရှိ ပါဝင်မှုနှင့် ပိုခက်သော ဂိမ်းအကြောင်းကို ဖော်ပြထားသည်။',
   'Infinite levels now, with a paged level list, jump to any level, and try-app prompts on the win screen.': 'အဆင့် အကန့်အသတ်မရှိ ဖြစ်သွားပါပြီ၊ စာမျက်နှာခွဲထားသော အဆင့်စာရင်းနှင့် မည်သည့်အဆင့်သို့မဆို ခုန်သွားနိုင်ပြီး အနိုင်ရသည့် မျက်နှာပြင်တွင် အခြား အက်ပ်များကို စမ်းသုံးရန် အကြံပြုချက်များ ပါဝင်သည်။',
@@ -1228,12 +1245,13 @@ function renderHeroStats() {
 function renderLaunches() {
   const list = $('#launchList');
   if (!list) return;
-  list.innerHTML = LAUNCHES.map(function (l) {
-    return '<div class="launch-item"><span class="launch-dot" aria-hidden="true"></span>' +
+  list.innerHTML = LAUNCHES.map(function (l, i) {
+    return '<div class="launch-item' + (i === 0 ? ' latest' : '') + '"><span class="launch-dot" aria-hidden="true"></span>' +
       '<div class="launch-body"><div class="launch-top"><span class="launch-name">' + esc(l.app) + '</span>' +
       '<span class="launch-ver">' + esc(l.ver) + '</span>' +
+      (i === 0 ? '<span class="launch-latest">' + esc(t('Latest')) + '</span>' : '') +
       '<span class="launch-date">' + esc(l.date) + '</span></div>' +
-      '<p class="launch-note">' + esc(t(l.note)) + '</p></div></div>';
+      '<ul class="launch-bullets"><li>' + esc(t(l.note)) + '</li></ul></div></div>';
   }).join('');
 }
 function renderFilters() {
