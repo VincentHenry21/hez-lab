@@ -795,11 +795,14 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 'use strict';
 /* Rule for future updates: bump APP_VERSION on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
 /* Version rule: bump the version on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
-const APP_VERSION = '1.0.8';
+const APP_VERSION = '1.0.9';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
 const MAINTENANCE = false;
 const WHATS_NEW = {
+  '1.0.9': [
+    'NES:Cards is now live.'
+  ],
   '1.0.8': [
     'NES:Focus v1.2.0: achievements, medals, redesigned UI and icons.'
   ],
@@ -839,6 +842,7 @@ const WHATS_NEW = {
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
 const PATCH_DATES = {
+  '1.0.9': '10 Dec 2026',
   '1.0.8': '10 Dec 2026',
   '1.0.7': '10 Dec 2026',
   '1.0.6': '10 Dec 2026',
@@ -857,7 +861,7 @@ const LOFI_TRACKS = [
   { title: 'Lofi Music', artist: 'BLESKSOUND', url: 'https://cdn.pixabay.com/download/audio/2026/11/29/audio_485b046643.mp3?filename=blesksound-lofi-music-643774.mp3' }
 ];
 
-/* NES apps only: the eight NES apps, every URL curl-checked live on 10 Dec 2026. */
+/* NES apps only: the nine NES apps, every URL curl-checked live on 10 Dec 2026. */
 const PROJECTS = [
   { name: 'NES Digital Hub', url: 'https://nes-digital-hub.vercel.app', cat: 'Shop', logo: 'logo-red.png', desc: 'A digital shop in MMK: subscriptions, gift cards, and game top-ups, ordered on Telegram. Browse 12 products, from Spotify and Canva to MLBB diamonds, with membership tiers Normal, Gold, and Emerald. A built-in music player plays the NES playlist while you shop.' },
   { name: 'NES Tools', url: 'https://nes-tools-app.vercel.app', cat: 'Tools', logo: 'logo-red.png', icon: 'wrench', color: '#dc2626', desc: 'Five free on-device tools in one app: Downloader, Media Player, Fonts, PDF Viewer, and Notes. Download files, play your media, turn text into font art, read PDFs, and write notes, all without an account. Your files stay on your device.' },
@@ -866,12 +870,14 @@ const PROJECTS = [
   { name: 'NES:Focus', url: 'https://nes-focus.vercel.app', cat: 'Mindfulness', logo: 'logo-pink.png', icon: 'lotus', color: '#ec4899', desc: 'Focus and mindfulness sessions with Pomodoro timers, meditation, breathing exercises, and a calm songs library where every song shows its title and artist cleanly. Check in with your mood, follow guided grounding, and build a daily streak. Everything runs on your device.' },
   { name: 'NES:Blocks', url: 'https://nes-blocks.vercel.app', cat: 'Games', logo: 'logo-orange.png', icon: 'blocks', color: '#f97316', desc: 'A Block Blast puzzle game with infinite levels: place three pieces at a time and clear rows and columns to reach the target score. From level 21 the game gets harder, with faster-rising targets, a board that grows every 15 levels, and trickier pieces. Earn XP, unlock board themes, and take the daily challenge.' },
   { name: 'NES:Chess', url: 'https://nes-chess.vercel.app', cat: 'Games', logo: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20fill%3D%22%23111827%22%20d%3D%22M14%2018%20L18%208%20L20%204%20L23%208%20L26%207%20L30%2013%20L32%2020%20L33%2035%20L22%2035%20L20%2027%20L16%2023%20L14%2018%20Z%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2240%22%20width%3D%2232%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23111827%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2235%22%20width%3D%2224%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23111827%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2213%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E', icon: 'knight', color: '#111827', desc: 'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.' },
-  { name: 'NES:Guess', url: 'https://nes-guess.vercel.app', cat: 'Games', logo: 'logo-teal.png', icon: 'word', color: '#0d9488', desc: 'A word guessing game: guess the hidden word in 6 tries. Play the Daily Word, or guess unlimited words, with hints, streaks, and medals to earn.' }
+  { name: 'NES:Guess', url: 'https://nes-guess.vercel.app', cat: 'Games', logo: 'logo-teal.png', icon: 'word', color: '#0d9488', desc: 'A word guessing game: guess the hidden word in 6 tries. Play the Daily Word, or guess unlimited words, with hints, streaks, and medals to earn.' },
+  { name: 'NES:Cards', url: 'https://nes-cards.vercel.app', cat: 'Games', logo: 'logo-gold.png', icon: 'cards', color: '#b45309', desc: 'Five card games in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire. Play against bots or friends online, with 3D cards, chip stacks, and medals to earn.' }
 ];
 const FILTERS = ['All', 'Shop', 'Tools', 'Games', 'Finance', 'Mindfulness'];
 
 /* New app launches, newest first. Add one entry per launch. */
 const LAUNCHES = [
+  { app: 'NES:Cards', ver: 'v1.0.0', date: '10 Dec 2026', note: 'Five card games are live in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire, with bot and online play, 3D cards, and chips.' },
   { app: 'NES:Focus', ver: 'v1.2.0', date: '10 Dec 2026', note: '18 achievements and medals, a redesigned Pomodoro ring and timer, and a new icon set.' },
   { app: 'NES:Guess', ver: 'v1.0.0', date: '10 Dec 2026', note: 'A word guessing game is live: guess the hidden word in 6 tries, with a Daily Word, unlimited mode, hints, streaks, and medals.' },
   { app: 'NES:Chess', ver: 'v1.0.0', date: '10 Dec 2026', note: 'Real chess in black and white is live: full rules, bot games, local two-player, online matches by shared code, and lessons by level.' },
@@ -1008,6 +1014,9 @@ const I18N_EN = {
   'Maintenance screen now shows a stopwatch counting up, instead of a countdown.': 'Maintenance screen now shows a stopwatch counting up, instead of a countdown.',
   'NES:Chess is now live.': 'NES:Chess is now live.',
   'NES:Guess is now live.': 'NES:Guess is now live.',
+  'NES:Cards is now live.': 'NES:Cards is now live.',
+  'Five card games in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire. Play against bots or friends online, with 3D cards, chip stacks, and medals to earn.': 'Five card games in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire. Play against bots or friends online, with 3D cards, chip stacks, and medals to earn.',
+  'Five card games are live in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire, with bot and online play, 3D cards, and chips.': 'Five card games are live in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire, with bot and online play, 3D cards, and chips.',
   'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.': 'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.',
   'A word guessing game: guess the hidden word in 6 tries. Play the Daily Word, or guess unlimited words, with hints, streaks, and medals to earn.': 'A word guessing game: guess the hidden word in 6 tries. Play the Daily Word, or guess unlimited words, with hints, streaks, and medals to earn.',
   'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.': 'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.',
@@ -1158,8 +1167,10 @@ const I18N_MY = {
   'Maintenance screen now shows a stopwatch counting up, instead of a countdown.': 'ပြုပြင်နေစဉ် မျက်နှာပြင်တွင် နောက်ပြန်ရေတွက်ခြင်းအစား အချိန်ရေတွက်တက်နေသော နာရီကို ပြသထားသည်။',
   'NES:Chess is now live.': 'NES:Chess အသက်ဝင်ပါပြီ။',
   'NES:Guess is now live.': 'NES:Guess အသက်ဝင်ပါပြီ။',
+  'NES:Cards is now live.': 'NES:Cards အသက်ဝင်ပါပြီ။',
   'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.': 'အဖြူနှင့် အမည်း စစ်တုရင်၊ စည်းမျဉ်းအပြည့်အစုံနှင့်: စစ်၊ စစ်အောင်ခြင်း၊ ရဲဘုရင်လဲလှယ်ခြင်းနှင့် တရားဝင်ရွေ့လျားမှုတိုင်း။ ဘော့နှင့် ကစားပါ၊ သို့မဟုတ် ကုဒ်တစ်ခုမျှဝေပြီး သူငယ်ချင်းနှင့် အွန်လိုင်း ကစားပါ။ အဆင့်အလိုက် သင်ခန်းစာများက သင့်ပထမဆုံး ရွေ့လျားမှုမှ အစစ်အမှန် ဗျူဟာအထိ ပို့ဆောင်ပေးသည်။',
   'A word guessing game: guess the hidden word in 6 tries. Play the Daily Word, or guess unlimited words, with hints, streaks, and medals to earn.': 'စကားလုံး ခန့်မှန်းဂိမ်း: ဝှက်ထားသော စကားလုံးကို ၆ ကြိမ်မှာ ခန့်မှန်းပါ။ Daily Word ကို ကစားပါ၊ သို့မဟုတ် အကန့်အသတ်မရှိ စကားလုံးများ ခန့်မှန်းကာ အရိပ်အမြွက်၊ စံချိန်နှင့် ဆုတံဆိပ်များ ရယူပါ။',
+  'Five card games in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire. Play against bots or friends online, with 3D cards, chip stacks, and medals to earn.': 'ကာစီနိုအခန်းများထဲမှာ ကတ်ဂိမ်း ၅ ခု: ရှမ်းကိုးမီး၊ ပိုကာ၊ ဘလက်ဂျက်၊ ဘာကာရက်နှင့် ဆောလစ်တေယာ။ ဘော့ သို့မဟုတ် အွန်လိုင်း သူငယ်ချင်းများနှင့် ကစားပါ၊ 3D ကတ်များ၊ ချစ်ပ်များနှင့် ဆုတံဆိပ်များ ရယူပါ။',
   'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.': 'ထုတ်ဝေမှု စာရင်းကို အပ်ဒိတ်လုပ်ထားသည်။ NES:Blocks v1.1.0 တွင် အဆင့် အကန့်အသတ်မရှိ ပါဝင်ပြီး အဆင့် 21 မှ စ၍ ပိုခက်သော ကစားဟန်ပါဝင်သည်။',
   'NES:Blocks card now describes infinite levels and the harder game.': 'NES:Blocks ကတ်တွင် အဆင့် အကန့်အသတ်မရှိ ပါဝင်မှုနှင့် ပိုခက်သော ဂိမ်းအကြောင်းကို ဖော်ပြထားသည်။',
   'Infinite levels now, with a paged level list, jump to any level, and try-app prompts on the win screen.': 'အဆင့် အကန့်အသတ်မရှိ ဖြစ်သွားပါပြီ၊ စာမျက်နှာခွဲထားသော အဆင့်စာရင်းနှင့် မည်သည့်အဆင့်သို့မဆို ခုန်သွားနိုင်ပြီး အနိုင်ရသည့် မျက်နှာပြင်တွင် အခြား အက်ပ်များကို စမ်းသုံးရန် အကြံပြုချက်များ ပါဝင်သည်။',
@@ -1167,6 +1178,7 @@ const I18N_MY = {
   'Calm songs list fixed: full-height rows, title and artist stack cleanly with no overlap.': 'Calm songs စာရင်း ပြင်ဆင်ပြီးပါပြီ။ အတန်းများ အပြည့်အဝ အမြင့်ရှိပြီး ခေါင်းစဉ်နှင့် အနုပညာရှင် သန့်ရှင်းစွာ စီထားကာ ထပ်နေခြင်း မရှိပါ။',
   'Real chess in black and white is live: full rules, bot games, local two-player, online matches by shared code, and lessons by level.': 'အဖြူနှင့် အမည်း စစ်တုရင် အစစ်အမှန် အသက်ဝင်ပါပြီ။ စည်းမျဉ်းအပြည့်အစုံ၊ ဘော့နှင့် ကစားခြင်း၊ နှစ်ယောက်အတူ ကစားခြင်း၊ ကုဒ်မျှဝေပြီး အွန်လိုင်း ကစားခြင်း၊ အဆင့်အလိုက် သင်ခန်းစာများ ပါဝင်သည်။',
   'A word guessing game is live: guess the hidden word in 6 tries, with a Daily Word, unlimited mode, hints, streaks, and medals.': 'စကားလုံး ခန့်မှန်းဂိမ်း အသက်ဝင်ပါပြီ။ ဝှက်ထားသော စကားလုံးကို ၆ ကြိမ်မှာ ခန့်မှန်းပါ။ Daily Word၊ အကန့်အသတ်မရှိ ကစားနည်း၊ အရိပ်အမြွက်၊ စံချိန်နှင့် ဆုတံဆိပ်များ ပါဝင်သည်။',
+  'Five card games are live in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire, with bot and online play, 3D cards, and chips.': 'ကတ်ဂိမ်း ၅ ခု ကာစီနိုအခန်းများထဲမှာ အသက်ဝင်ပါပြီ။ ရှမ်းကိုးမီး၊ ပိုကာ၊ ဘလက်ဂျက်၊ ဘာကာရက်နှင့် ဆောလစ်တေယာ၊ ဘော့နှင့် အွန်လိုင်း ကစားနည်း၊ 3D ကတ်များ နှင့် ချစ်ပ်များ ပါဝင်သည်။',
   '18 achievements and medals, a redesigned Pomodoro ring and timer, and a new icon set.': 'အောင်မြင်မှု 18 ခုနှင့် ဆုတံဆိပ်များ၊ အသစ်ပြန်လည် ဒီဇိုင်းဆွဲထားသော Pomodoro စက်ဝိုင်းနှင့် အချိန်တိုင်းကိရိယာ၊ နှင့် အိုင်ကွန်အစုအသစ် ပါဝင်သည်။',
   'NES:Focus v1.2.0: achievements, medals, redesigned UI and icons.': 'NES:Focus v1.2.0: အောင်မြင်မှုများ၊ ဆုတံဆိပ်များ၊ အသစ်ပြန်လည် ဒီဇိုင်းဆွဲထားသော UI နှင့် အိုင်ကွန်များ။',
   'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'iPad နှင့် ကွန်ပျူတာတွင် လမ်းညွှန်မှု အလုပ်လုပ်ပြီး ဖုန်းတွင် ခေါင်းစဉ်အမည်အပြည့်အစုံကို ပြသည်။',
@@ -1359,7 +1371,8 @@ const APP_ICONS = {
   lotus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.7 2.7 1.7 5.4 0 8.1-1.7-2.7-1.7-5.4 0-8.1z"/><path d="M8.2 6.8c-1 2.8-0.6 5.4 1.2 7.4 1.2-2.3 1-4.9-1.2-7.4z"/><path d="M15.8 6.8c1 2.8 0.6 5.4-1.2 7.4-1.2-2.3-1-4.9 1.2-7.4z"/><path d="M4.8 11.5c-0.2 2.8 1.2 5.1 3.6 6.3 0.2-2.6-1-4.9-3.6-6.3z"/><path d="M19.2 11.5c0.2 2.8-1.2 5.1-3.6 6.3-0.2-2.6 1-4.9 3.6-6.3z"/><path d="M3.5 18.8c2.5 1.6 5.5 2.4 8.5 2.4s6-0.8 8.5-2.4"/></svg>',
   blocks: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
   knight: '<svg viewBox="0 0 48 48" fill="currentColor" stroke="none" aria-hidden="true"><path d="M14 18 L18 8 L20 4 L23 8 L26 7 L30 13 L32 20 L33 35 L22 35 L20 27 L16 23 L14 18 Z"/><rect x="8" y="40" width="32" height="4" rx="2"/><rect x="12" y="35" width="24" height="4" rx="2"/><circle cx="20" cy="13" r="1.8" fill="#fff"/></svg>',
-  word: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><rect x="7.5" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/><rect x="11" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/><rect x="14.5" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/></svg>'
+  word: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><rect x="7.5" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/><rect x="11" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/><rect x="14.5" y="8" width="3" height="3" rx="0.5" fill="currentColor" stroke="none"/></svg>',
+  cards: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="2.5" width="12" height="16" rx="2" transform="rotate(7 14.5 10.5)"/><rect x="3.5" y="5.5" width="12" height="16" rx="2" fill="#fff"/><rect x="7.7" y="11.7" width="3.6" height="3.6" rx="0.5" transform="rotate(45 9.5 13.5)" fill="currentColor" stroke="none"/></svg>'
 };
 function projectCard(p) {
   const foot = p.url
