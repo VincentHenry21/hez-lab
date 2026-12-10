@@ -795,11 +795,14 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 'use strict';
 /* Rule for future updates: bump APP_VERSION on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
 /* Version rule: bump the version on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
-const APP_VERSION = '1.0.10';
+const APP_VERSION = '1.0.11';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
 const MAINTENANCE = false;
 const WHATS_NEW = {
+  '1.0.11': [
+    'NES:Cards v1.1.0: smoother play, new cards and table, chip recharge and coffee chips.'
+  ],
   '1.0.10': [
     'NES:Guess v1.1.0: harder words, full-board mode, more medals.'
   ],
@@ -845,6 +848,7 @@ const WHATS_NEW = {
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
 const PATCH_DATES = {
+  '1.0.11': '10 Dec 2026',
   '1.0.10': '10 Dec 2026',
   '1.0.9': '10 Dec 2026',
   '1.0.8': '10 Dec 2026',
@@ -881,6 +885,7 @@ const FILTERS = ['All', 'Shop', 'Tools', 'Games', 'Finance', 'Mindfulness'];
 
 /* New app launches, newest first. Add one entry per launch. */
 const LAUNCHES = [
+  { app: 'NES:Cards', ver: 'v1.1.0', date: '10 Dec 2026', note: 'Smoother play, redesigned face cards, a detailed casino table, background casino sound, a 10-minute chip recharge, and 1500 chips for a coffee donation.' },
   { app: 'NES:Guess', ver: 'v1.1.0', date: '10 Dec 2026', note: 'Harder words, a full-board crossword mode with a Daily Board, and 16 medals to earn.' },
   { app: 'NES:Cards', ver: 'v1.0.0', date: '10 Dec 2026', note: 'Five card games are live in casino rooms: Shan Koe Mee, Poker, Blackjack, Baccarat, and Solitaire, with bot and online play, 3D cards, and chips.' },
   { app: 'NES:Focus', ver: 'v1.2.0', date: '10 Dec 2026', note: '18 achievements and medals, a redesigned Pomodoro ring and timer, and a new icon set.' },
@@ -1035,6 +1040,8 @@ const I18N_EN = {
   'NES:Focus v1.2.0: achievements, medals, redesigned UI and icons.': 'NES:Focus v1.2.0: achievements, medals, redesigned UI and icons.',
   'Harder words, a full-board crossword mode with a Daily Board, and 16 medals to earn.': 'Harder words, a full-board crossword mode with a Daily Board, and 16 medals to earn.',
   'NES:Guess v1.1.0: harder words, full-board mode, more medals.': 'NES:Guess v1.1.0: harder words, full-board mode, more medals.',
+  'Smoother play, redesigned face cards, a detailed casino table, background casino sound, a 10-minute chip recharge, and 1500 chips for a coffee donation.': 'Smoother play, redesigned face cards, a detailed casino table, background casino sound, a 10-minute chip recharge, and 1500 chips for a coffee donation.',
+  'NES:Cards v1.1.0: smoother play, new cards and table, chip recharge and coffee chips.': 'NES:Cards v1.1.0: smoother play, new cards and table, chip recharge and coffee chips.',
   'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'Navigation now works on iPad and desktop, and the header shows the full name on phones.',
   'Navigation on every screen size, so Settings and Card design are always one tap away.': 'Navigation on every screen size, so Settings and Card design are always one tap away.',
   'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.': 'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.',
@@ -1190,6 +1197,8 @@ const I18N_MY = {
   'NES:Focus v1.2.0: achievements, medals, redesigned UI and icons.': 'NES:Focus v1.2.0: အောင်မြင်မှုများ၊ ဆုတံဆိပ်များ၊ အသစ်ပြန်လည် ဒီဇိုင်းဆွဲထားသော UI နှင့် အိုင်ကွန်များ။',
   'Harder words, a full-board crossword mode with a Daily Board, and 16 medals to earn.': 'ပိုခက်သော စကားလုံးများ၊ Daily Board ပါဝင်သော ဘုတ်အပြည့် ခရော့စ်ဝါ့ဒ် ကစားနည်း၊ နှင့် ရယူနိုင်သော ဆုတံဆိပ် 16 ခု ပါဝင်သည်။',
   'NES:Guess v1.1.0: harder words, full-board mode, more medals.': 'NES:Guess v1.1.0: ပိုခက်သော စကားလုံးများ၊ ဘုတ်အပြည့် ကစားနည်း၊ ဆုတံဆိပ် ပိုများသည်။',
+  'Smoother play, redesigned face cards, a detailed casino table, background casino sound, a 10-minute chip recharge, and 1500 chips for a coffee donation.': 'ပိုမိုချောမွေ့သော ကစားနည်း၊ အသစ်ပြန်လည် ဒီဇိုင်းဆွဲထားသော မျက်နှာကတ်များ၊ အသေးစိတ် ကာစီနိုစားပွဲ၊ နောက်ခံ ကာစီနို အသံ၊ 10 မိနစ် ချစ်ပ် ပြန်ဖြည့်ပေးခြင်းနှင့် ကော်ဖီလှူဒါန်းမှုအတွက် ချစ်ပ် 1500 ပါဝင်သည်။',
+  'NES:Cards v1.1.0: smoother play, new cards and table, chip recharge and coffee chips.': 'NES:Cards v1.1.0: ပိုမိုချောမွေ့သော ကစားနည်း၊ ကတ်နှင့် စားပွဲအသစ်၊ ချစ်ပ် ပြန်ဖြည့်ပေးခြင်းနှင့် ကော်ဖီ ချစ်ပ်များ။',
   'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'iPad နှင့် ကွန်ပျူတာတွင် လမ်းညွှန်မှု အလုပ်လုပ်ပြီး ဖုန်းတွင် ခေါင်းစဉ်အမည်အပြည့်အစုံကို ပြသည်။',
   'Navigation on every screen size, so Settings and Card design are always one tap away.': 'မျက်နှာပြင်အရွယ်အစားတိုင်းတွင် လမ်းညွှန်မှု ရှိပြီး Settings နှင့် Card design ကို တစ်ချက်နှိပ်ရုံဖြင့် ရောက်နိုင်သည်။',
   'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.': 'ပိုမိုသန့်ရှင်းသော ဒီဇိုင်းစနစ်၊ အသက်ရှူနေသော ကြာပန်းသူငယ်ချင်းနှင့် ကိုယ်ပိုင်ဟန်ပါသော အပြင်အဆင် 6 ခု။',
