@@ -293,8 +293,13 @@ html.dark .launch-ver { color: var(--blue); }
 @media (hover: hover) {
   .project-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 }
-.project-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.project-name { font-family: var(--font-head); font-size: 17px; font-weight: 700; }
+.project-top { display: flex; align-items: center; gap: 10px; }
+.project-mark { position: relative; width: 44px; height: 44px; flex: 0 0 auto; }
+.project-logo { display: grid; place-items: center; width: 44px; height: 44px; background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); }
+.project-logo img { width: 34px; height: 34px; object-fit: contain; }
+.project-appicon { position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 50%; box-shadow: var(--shadow-sm); }
+.project-appicon svg { width: 15px; height: 15px; }
+.project-name { font-family: var(--font-head); font-size: 17px; font-weight: 700; flex: 1; min-width: 0; }
 .tag {
   font-size: 12px; font-weight: 700; color: var(--muted);
   background: var(--surface-2); border: 1px solid var(--line);
@@ -747,11 +752,15 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 'use strict';
 /* Rule for future updates: bump APP_VERSION on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
 /* Version rule: bump the version on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
 const MAINTENANCE = false;
 const WHATS_NEW = {
+  '1.0.1': [
+    'Launch feed refreshed: NES:Blocks is live, and every app shows its latest version.',
+    'NES:Blocks card now links to the live game.'
+  ],
   '1.0.0': [
     'HEZ:LAB is live: every project in one place.',
     'New app launches feed, newest first.',
@@ -762,6 +771,7 @@ const WHATS_NEW = {
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
 const PATCH_DATES = {
+  '1.0.1': '10 Dec 2026',
   '1.0.0': '10 Dec 2026'
 };
 
@@ -772,45 +782,25 @@ const LOFI_TRACKS = [
   { title: 'Lofi Music', artist: 'BLESKSOUND', url: 'https://cdn.pixabay.com/download/audio/2026/11/29/audio_485b046643.mp3?filename=blesksound-lofi-music-643774.mp3' }
 ];
 
-/* Projects: every URL was curl-checked live on 10 Dec 2026. url null means coming soon. */
+/* NES apps only: the six NES apps, every URL curl-checked live on 10 Dec 2026. */
 const PROJECTS = [
-  { name: 'NES Digital Hub', url: 'https://nes-digital-hub.vercel.app', cat: 'Shop', desc: 'Digital shop in MMK: subscriptions, gift cards, game top-ups, ordered on Telegram.' },
-  { name: 'NES Tools', url: 'https://nes-tools-app.vercel.app', cat: 'Tools', desc: 'Free on-device tools: Downloader, Media Player, Fonts, PDF Viewer, Notes.' },
-  { name: 'NES:Sudoku', url: 'https://nes-sudoku.vercel.app', cat: 'Games', desc: 'Sudoku with 100 levels, account, board themes, lives and powers.' },
-  { name: 'NES Finance', url: 'https://nes-finance.vercel.app', cat: 'Finance', desc: 'MMK expense tracker with Excel and KBZPay file import, savings goals, and vouchers.' },
-  { name: 'NES:Focus', url: 'https://nes-focus.vercel.app', cat: 'Other', desc: 'Focus and mindfulness sessions with calm songs, meditation timers, and mood check-ins.' },
-  { name: 'Elevate+', url: 'https://elevate-plus.vercel.app', cat: 'Study', desc: 'Online tutor marketplace for Myanmar, find and book tutors.' },
-  { name: 'FUND', url: 'https://fund-savings.vercel.app', cat: 'Finance', desc: 'Savings app in MMK with goals, rules, and vouchers.' },
-  { name: 'BADDA', url: 'https://vincenthenry21.github.io/badda/', cat: 'Games', desc: '5v5 3D MOBA inspired by Myanmar martial arts and mythology.' },
-  { name: 'CineSub', url: 'https://vincenthenry21.github.io/cinesub/', cat: 'Tools', desc: 'Cinema stream and Myanmar subtitle player.' },
-  { name: 'Font PNG Creator', url: 'https://font-png-creator.vercel.app/', cat: 'Tools', desc: 'Type text, pick a font, export a PNG.' },
-  { name: 'Ascend', url: 'https://ascend-study-564.netlify.app', cat: 'Study', desc: 'Study app with notes, quizzes, and progress.' },
-  { name: 'NXT OS', url: 'https://vincenthenry21.github.io/txt/', cat: 'Tools', desc: 'Word processor and multi-app suite.' },
-  { name: 'L3ARN', url: 'https://vincenthenry21.github.io/l3arn/', cat: 'Study', desc: 'Study hub with flashcards and quizzes.' },
-  { name: 'NMA Media Club', url: 'https://vincenthenry21.github.io/nma-media-club/', cat: 'Study', desc: 'Media club site with join form and rules.' },
-  { name: 'DigiCash', url: 'https://vincenthenry21.github.io/digicash/', cat: 'Finance', desc: 'MMK-first finance tracker.' },
-  { name: 'F1T', url: 'https://vincenthenry21.github.io/f1t/', cat: 'Other', desc: 'Calorie tracker in English and Burmese.' },
-  { name: 'NXT:Tunes', url: 'https://vincenthenry21.github.io/nxt-tunes/', cat: 'Music', desc: 'Spotify-like music player.' },
-  { name: 'EVERWILD', url: 'https://vincenthenry21.github.io/everwild/', cat: 'Games', desc: 'Browser exploration game, The Living Isles.' },
-  { name: 'THE HOLLOW TIDE', url: 'https://vincenthenry21.github.io/hollow-tide/', cat: 'Games', desc: 'Original browser game.' },
-  { name: 'BHADDA', url: 'https://bhadda.pages.dev/', cat: 'Games', desc: 'Beyond and Infinity text RPG.' },
-  { name: 'P3RI', url: 'https://vincenthenry21.github.io/p3ri-app/', cat: 'Tools', desc: 'Cycle and wellness tracker.' },
-  { name: 'NXTGEN', url: 'https://vincenthenry21.github.io/assignment-generator/', cat: 'Study', desc: 'Assignment generator web app.' },
-  { name: 'Summit Academy', url: 'https://summit-academy-b8968.web.app', cat: 'Study', desc: 'Mathematics academy platform.' },
-  { name: 'STARS', url: 'https://vincenthenry21.github.io/stars/', cat: 'Other', desc: 'A survival story.' },
-  { name: 'Tempo', url: 'https://vincenthenry21.github.io/Tempo-Task-App/', cat: 'Tools', desc: 'Task app.' },
-  { name: 'NES:Blocks', url: null, cat: 'Games', desc: 'Block Blast game, 500 levels, board grows every 20 levels.' },
-  { name: 'Keystone', url: null, cat: 'Fashion', desc: 'His clothing brand.' }
+  { name: 'NES Digital Hub', url: 'https://nes-digital-hub.vercel.app', cat: 'Shop', logo: 'logo-red.png', desc: 'A digital shop in MMK: subscriptions, gift cards, and game top-ups, ordered on Telegram. Browse 12 products, from Spotify and Canva to MLBB diamonds, with membership tiers Normal, Gold, and Emerald. A built-in music player plays the NES playlist while you shop.' },
+  { name: 'NES Tools', url: 'https://nes-tools-app.vercel.app', cat: 'Tools', logo: 'logo-red.png', icon: 'wrench', color: '#dc2626', desc: 'Five free on-device tools in one app: Downloader, Media Player, Fonts, PDF Viewer, and Notes. Download files, play your media, turn text into font art, read PDFs, and write notes, all without an account. Your files stay on your device.' },
+  { name: 'NES:Sudoku', url: 'https://nes-sudoku.vercel.app', cat: 'Games', logo: 'logo-lavender.png', icon: 'grid', color: '#5b4e8f', desc: 'Sudoku with 100 levels across Easy, Medium, Hard, and Expert, with lives, powers, ranks, and XP. Pick a board theme, play the daily puzzle, and build your streak. Your account and progress stay on your device.' },
+  { name: 'NES Finance', url: 'https://nes-finance.vercel.app', cat: 'Finance', logo: 'logo-green.png', icon: 'chart', color: '#16a34a', desc: 'MMK expense tracking with a bank-card style balance that tilts in 3D and changes design as you save. Import Excel, CSV, or KBZPay statements, set savings goals, and scan vouchers. Your money data stays on your device.' },
+  { name: 'NES:Focus', url: 'https://nes-focus.vercel.app', cat: 'Mindfulness', logo: 'logo-pink.png', icon: 'lotus', color: '#ec4899', desc: 'Focus and mindfulness sessions with Pomodoro timers, meditation, breathing exercises, and a calm songs library. Check in with your mood, follow guided grounding, and build a daily streak. Everything runs on your device.' },
+  { name: 'NES:Blocks', url: 'https://nes-blocks.vercel.app', cat: 'Games', logo: 'logo-orange.png', icon: 'blocks', color: '#f97316', desc: 'A Block Blast puzzle game with 500 levels: place three pieces at a time and clear rows and columns to reach the target score. The board grows every 20 levels, from 8x8 up to 12x12. Earn XP, unlock board themes, and take the daily challenge.' }
 ];
-const FILTERS = ['All', 'Shop', 'Tools', 'Games', 'Study', 'Finance', 'Music', 'Fashion', 'Other'];
+const FILTERS = ['All', 'Shop', 'Tools', 'Games', 'Finance', 'Mindfulness'];
 
 /* New app launches, newest first. Add one entry per launch. */
 const LAUNCHES = [
-  { app: 'NES:Sudoku', ver: 'v1.1.1', date: '10 Dec 2026', note: 'Navigation now works on iPad and desktop, and the header shows the full name on phones.' },
-  { app: 'NES Finance', ver: 'v1.0.4', date: '10 Dec 2026', note: 'Navigation on every screen size, so Settings and Card design are always one tap away.' },
-  { app: 'NES:Focus', ver: 'v1.1.0', date: '10 Dec 2026', note: 'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.' },
-  { app: 'NES Tools', ver: 'v1.1.1', date: '9 Dec 2026', note: 'PDF and media player fixes, browser downloads, and a better home screen.' },
-  { app: 'NES Digital Hub', ver: 'v3.1.0', date: '9 Dec 2026', note: 'Christmas theme, a new music playlist, and a Canva Education card.' }
+  { app: 'NES:Blocks', ver: 'v1.0.0', date: '10 Dec 2026', note: 'A Block Blast puzzle game is live: 500 levels, and the board grows as you level up.' },
+  { app: 'NES Digital Hub', ver: 'v3.2.0', date: '10 Dec 2026', note: 'Fortnite Crew joins the shop, a Try NES:Sudoku promo, and lofi on the maintenance screen.' },
+  { app: 'NES Tools', ver: 'v1.1.2', date: '10 Dec 2026', note: 'Timeline Patch Notes, five free accent themes, and the media upload fix.' },
+  { app: 'NES:Sudoku', ver: 'v1.1.2', date: '10 Dec 2026', note: 'Timeline Patch Notes and four free board themes: Mint, Peach, Sky, Rose.' },
+  { app: 'NES Finance', ver: 'v1.0.5', date: '10 Dec 2026', note: 'Timeline Patch Notes and four free card designs: Ocean, Forest, Sunset, Lavender.' },
+  { app: 'NES:Focus', ver: 'v1.1.1', date: '10 Dec 2026', note: 'Timeline Patch Notes, four free themes, and a premium calm songs list.' }
 ];
 
 const SERVICES = [
@@ -908,11 +898,8 @@ const I18N_EN = {
   'Shop': 'Shop',
   'Tools': 'Tools',
   'Games': 'Games',
-  'Study': 'Study',
   'Finance': 'Finance',
-  'Music': 'Music',
-  'Fashion': 'Fashion',
-  'Other': 'Other',
+  'Mindfulness': 'Mindfulness',
   'projects live': 'projects live',
   'coming soon': 'coming soon',
   'No projects in this category yet.': 'No projects in this category yet.',
@@ -921,33 +908,12 @@ const I18N_EN = {
   'Opening Telegram...': 'Opening Telegram...',
   'Coffee saved. Thank you!': 'Coffee saved. Thank you!',
   'Choose a screenshot first.': 'Choose a screenshot first.',
-  'Digital shop in MMK: subscriptions, gift cards, game top-ups, ordered on Telegram.': 'Digital shop in MMK: subscriptions, gift cards, game top-ups, ordered on Telegram.',
-  'Free on-device tools: Downloader, Media Player, Fonts, PDF Viewer, Notes.': 'Free on-device tools: Downloader, Media Player, Fonts, PDF Viewer, Notes.',
-  'Sudoku with 100 levels, account, board themes, lives and powers.': 'Sudoku with 100 levels, account, board themes, lives and powers.',
-  'MMK expense tracker with Excel and KBZPay file import, savings goals, and vouchers.': 'MMK expense tracker with Excel and KBZPay file import, savings goals, and vouchers.',
-  'Focus and mindfulness sessions with calm songs, meditation timers, and mood check-ins.': 'Focus and mindfulness sessions with calm songs, meditation timers, and mood check-ins.',
-  'Online tutor marketplace for Myanmar, find and book tutors.': 'Online tutor marketplace for Myanmar, find and book tutors.',
-  'Savings app in MMK with goals, rules, and vouchers.': 'Savings app in MMK with goals, rules, and vouchers.',
-  '5v5 3D MOBA inspired by Myanmar martial arts and mythology.': '5v5 3D MOBA inspired by Myanmar martial arts and mythology.',
-  'Cinema stream and Myanmar subtitle player.': 'Cinema stream and Myanmar subtitle player.',
-  'Type text, pick a font, export a PNG.': 'Type text, pick a font, export a PNG.',
-  'Study app with notes, quizzes, and progress.': 'Study app with notes, quizzes, and progress.',
-  'Word processor and multi-app suite.': 'Word processor and multi-app suite.',
-  'Study hub with flashcards and quizzes.': 'Study hub with flashcards and quizzes.',
-  'Media club site with join form and rules.': 'Media club site with join form and rules.',
-  'MMK-first finance tracker.': 'MMK-first finance tracker.',
-  'Calorie tracker in English and Burmese.': 'Calorie tracker in English and Burmese.',
-  'Spotify-like music player.': 'Spotify-like music player.',
-  'Browser exploration game, The Living Isles.': 'Browser exploration game, The Living Isles.',
-  'Original browser game.': 'Original browser game.',
-  'Beyond and Infinity text RPG.': 'Beyond and Infinity text RPG.',
-  'Cycle and wellness tracker.': 'Cycle and wellness tracker.',
-  'Assignment generator web app.': 'Assignment generator web app.',
-  'Mathematics academy platform.': 'Mathematics academy platform.',
-  'A survival story.': 'A survival story.',
-  'Task app.': 'Task app.',
-  'Block Blast game, 500 levels, board grows every 20 levels.': 'Block Blast game, 500 levels, board grows every 20 levels.',
-  'His clothing brand.': 'His clothing brand.',
+  'A digital shop in MMK: subscriptions, gift cards, and game top-ups, ordered on Telegram. Browse 12 products, from Spotify and Canva to MLBB diamonds, with membership tiers Normal, Gold, and Emerald. A built-in music player plays the NES playlist while you shop.': 'A digital shop in MMK: subscriptions, gift cards, and game top-ups, ordered on Telegram. Browse 12 products, from Spotify and Canva to MLBB diamonds, with membership tiers Normal, Gold, and Emerald. A built-in music player plays the NES playlist while you shop.',
+  'Five free on-device tools in one app: Downloader, Media Player, Fonts, PDF Viewer, and Notes. Download files, play your media, turn text into font art, read PDFs, and write notes, all without an account. Your files stay on your device.': 'Five free on-device tools in one app: Downloader, Media Player, Fonts, PDF Viewer, and Notes. Download files, play your media, turn text into font art, read PDFs, and write notes, all without an account. Your files stay on your device.',
+  'Sudoku with 100 levels across Easy, Medium, Hard, and Expert, with lives, powers, ranks, and XP. Pick a board theme, play the daily puzzle, and build your streak. Your account and progress stay on your device.': 'Sudoku with 100 levels across Easy, Medium, Hard, and Expert, with lives, powers, ranks, and XP. Pick a board theme, play the daily puzzle, and build your streak. Your account and progress stay on your device.',
+  'MMK expense tracking with a bank-card style balance that tilts in 3D and changes design as you save. Import Excel, CSV, or KBZPay statements, set savings goals, and scan vouchers. Your money data stays on your device.': 'MMK expense tracking with a bank-card style balance that tilts in 3D and changes design as you save. Import Excel, CSV, or KBZPay statements, set savings goals, and scan vouchers. Your money data stays on your device.',
+  'Focus and mindfulness sessions with Pomodoro timers, meditation, breathing exercises, and a calm songs library. Check in with your mood, follow guided grounding, and build a daily streak. Everything runs on your device.': 'Focus and mindfulness sessions with Pomodoro timers, meditation, breathing exercises, and a calm songs library. Check in with your mood, follow guided grounding, and build a daily streak. Everything runs on your device.',
+  'A Block Blast puzzle game with 500 levels: place three pieces at a time and clear rows and columns to reach the target score. The board grows every 20 levels, from 8x8 up to 12x12. Earn XP, unlock board themes, and take the daily challenge.': 'A Block Blast puzzle game with 500 levels: place three pieces at a time and clear rows and columns to reach the target score. The board grows every 20 levels, from 8x8 up to 12x12. Earn XP, unlock board themes, and take the daily challenge.',
   'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'Navigation now works on iPad and desktop, and the header shows the full name on phones.',
   'Navigation on every screen size, so Settings and Card design are always one tap away.': 'Navigation on every screen size, so Settings and Card design are always one tap away.',
   'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.': 'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.',
@@ -1060,11 +1026,8 @@ const I18N_MY = {
   'Shop': 'ဆိုင်',
   'Tools': 'ကိရိယာများ',
   'Games': 'ဂိမ်းများ',
-  'Study': 'လေ့လာရေး',
   'Finance': 'ငွေကြေး',
-  'Music': 'ဂီတ',
-  'Fashion': 'ဖက်ရှင်',
-  'Other': 'အခြား',
+  'Mindfulness': 'စိတ်အေးချမ်းမှု',
   'projects live': 'ပရောဂျက်များ အသက်ဝင်နေသည်',
   'coming soon': 'မကြာမီ လာမည်',
   'No projects in this category yet.': 'ဤအမျိုးအစားတွင် ပရောဂျက်မရှိသေးပါ။',
@@ -1073,33 +1036,12 @@ const I18N_MY = {
   'Opening Telegram...': 'Telegram ဖွင့်နေပါသည်...',
   'Coffee saved. Thank you!': 'ကော်ဖီ သိမ်းဆည်းပြီးပါပြီ။ ကျေးဇူးတင်ပါသည်။',
   'Choose a screenshot first.': 'မျက်နှာပြင် ဓာတ်ပုံကို အရင် ရွေးပေးပါ။',
-  'Digital shop in MMK: subscriptions, gift cards, game top-ups, ordered on Telegram.': 'ကျပ်ဖြင့် ရောင်းသော ဒစ်ဂျစ်တယ်ဆိုင်။ စာရင်းသွင်းမှုများ၊ လက်ဆောင်ကတ်များ၊ ဂိမ်းငွေဖြည့်မှုများ၊ Telegram မှ မှာယူနိုင်သည်။',
-  'Free on-device tools: Downloader, Media Player, Fonts, PDF Viewer, Notes.': 'စက်ပေါ်တွင် အခမဲ့ သုံးနိုင်သော ကိရိယာများ။ ဒေါင်းလုဒ်လုပ်ရန်၊ မီဒီယာဖွင့်ရန်၊ ဖောင့်၊ PDF ဖတ်ရန်၊ မှတ်စုရေးရန်။',
-  'Sudoku with 100 levels, account, board themes, lives and powers.': 'အဆင့် 100 ပါသော Sudoku၊ အကောင့်၊ ဘုတ်အပြင်အဆင်၊ အသက်များနှင့် စွမ်းအားများ။',
-  'MMK expense tracker with Excel and KBZPay file import, savings goals, and vouchers.': 'ကျပ်ဖြင့် အသုံးစရိတ် မှတ်တမ်းတင်ရန်၊ Excel နှင့် KBZPay ဖိုင်များ သွင်းရန်၊ စုဆောင်းမှု ရည်မှန်းချက်များနှင့် ကူပွန်များ။',
-  'Focus and mindfulness sessions with calm songs, meditation timers, and mood check-ins.': 'အာရုံစိုက်ခြင်းနှင့် စိတ်ငြိမ်သက်ခြင်း အစီအစဉ်များ၊ ငြိမ်သက်သော သီချင်းများ၊ တရားထိုင်ချိန်တိုင်းကိရိယာများနှင့် စိတ်ခံစားမှု စစ်ဆေးခြင်းများ။',
-  'Online tutor marketplace for Myanmar, find and book tutors.': 'မြန်မာနိုင်ငံအတွက် အွန်လိုင်း ကျူရှင်ဆရာ ဈေးကွက်၊ ဆရာများကို ရှာဖွေ၍ ကြိုတင်စာရင်းသွင်းနိုင်သည်။',
-  'Savings app in MMK with goals, rules, and vouchers.': 'ကျပ်ဖြင့် စုဆောင်းရန် အက်ပ်၊ ရည်မှန်းချက်များ၊ စည်းမျဉ်းများနှင့် ကူပွန်များ။',
-  '5v5 3D MOBA inspired by Myanmar martial arts and mythology.': 'မြန်မာ ကိုယ်ခံပညာနှင့် ဒဏ္ဍာရီတို့မှ စိတ်ကူးရသော 5v5 3D MOBA ဂိမ်း။',
-  'Cinema stream and Myanmar subtitle player.': 'ရုပ်ရှင်ကြည့်ရန် နှင့် မြန်မာစာတန်းထိုး ဖွင့်ရန်။',
-  'Type text, pick a font, export a PNG.': 'စာရိုက်ပါ၊ ဖောင့်ရွေးပါ၊ PNG အဖြစ် ထုတ်ယူပါ။',
-  'Study app with notes, quizzes, and progress.': 'မှတ်စုများ၊ မေးခွန်းများနှင့် တိုးတက်မှုများဖြင့် လေ့လာရန် အက်ပ်။',
-  'Word processor and multi-app suite.': 'စာစီစာရိုက်ကိရိယာနှင့် အက်ပ်များစွာ ပါဝင်သော စုစည်းမှု။',
-  'Study hub with flashcards and quizzes.': 'ဖလက်ရှ်ကတ်များနှင့် မေးခွန်းများဖြင့် လေ့လာရေးစင်တာ။',
-  'Media club site with join form and rules.': 'ပါဝင်ရန် ဖောင်နှင့် စည်းမျဉ်းများပါသော မီဒီယာကလပ် ဆိုက်။',
-  'MMK-first finance tracker.': 'ကျပ်ကို ဦးစားပေးသော ငွေကြေး မှတ်တမ်းတင်ရန် ကိရိယာ။',
-  'Calorie tracker in English and Burmese.': 'အင်္ဂလိပ်နှင့် မြန်မာဘာသာဖြင့် ကယ်လိုရီ မှတ်တမ်းတင်ရန်။',
-  'Spotify-like music player.': 'Spotify ကဲ့သို့သော ဂီတဖွင့်စက်။',
-  'Browser exploration game, The Living Isles.': 'ဘရောက်ဆာတွင် ကစားနိုင်သော စူးစမ်းလေ့လာရေးဂိမ်း၊ The Living Isles။',
-  'Original browser game.': 'မူရင်း ဘရောက်ဆာဂိမ်း။',
-  'Beyond and Infinity text RPG.': 'Beyond နှင့် Infinity စာသား RPG။',
-  'Cycle and wellness tracker.': 'စက်ဝန်းနှင့် ကျန်းမာရေး မှတ်တမ်းတင်ရန်။',
-  'Assignment generator web app.': 'တာဝန်များကို ထုတ်ပေးသော ဝဘ်အက်ပ်။',
-  'Mathematics academy platform.': 'သင်္ချာသင်တန်း ပလက်ဖောင်း။',
-  'A survival story.': 'ရှင်သန်ရေး ဇာတ်လမ်း။',
-  'Task app.': 'အလုပ်များ စီမံရန် အက်ပ်။',
-  'Block Blast game, 500 levels, board grows every 20 levels.': 'Block Blast ဂိမ်း၊ အဆင့် 500၊ အဆင့် 20 တိုင်းတွင် ဘုတ်ကြီးလာသည်။',
-  'His clothing brand.': 'သူ၏ အဝတ်အထည် အမှတ်တံဆိပ်။',
+  'A digital shop in MMK: subscriptions, gift cards, and game top-ups, ordered on Telegram. Browse 12 products, from Spotify and Canva to MLBB diamonds, with membership tiers Normal, Gold, and Emerald. A built-in music player plays the NES playlist while you shop.': 'ကျပ်ဖြင့် ရောင်းသော ဒစ်ဂျစ်တယ်ဆိုင်။ စာရင်းသွင်းမှုများ၊ လက်ဆောင်ကတ်များနှင့် ဂိမ်းငွေဖြည့်မှုများကို Telegram မှ မှာယူနိုင်သည်။ Spotify နှင့် Canva မှ MLBB စိန်များအထိ ထုတ်ကုန် 12 မျိုးကို ကြည့်ရှုနိုင်ပြီး Normal၊ Gold နှင့် Emerald အဖွဲ့ဝင်အဆင့်များ ရှိသည်။ ဈေးဝယ်နေစဉ် NES သီချင်းစာရင်းကို ဆိုင်ထဲက ဂီတဖွင့်စက်က ဖွင့်ပေးသည်။',
+  'Five free on-device tools in one app: Downloader, Media Player, Fonts, PDF Viewer, and Notes. Download files, play your media, turn text into font art, read PDFs, and write notes, all without an account. Your files stay on your device.': 'အက်ပ်တစ်ခုတည်းတွင် စက်ပေါ်၌ အခမဲ့ သုံးနိုင်သော ကိရိယာ ငါးမျိုး။ ဒေါင်းလုဒ်လုပ်ရန်၊ မီဒီယာဖွင့်ရန်၊ စာသားကို ဖောင့်အနုပညာအဖြစ် ပြောင်းရန်၊ PDF ဖတ်ရန်၊ မှတ်စုရေးရန်။ အကောင့်မလိုဘဲ သုံးနိုင်ပြီး သင့်ဖိုင်များသည် သင့်စက်ပေါ်တွင်သာ ရှိသည်။',
+  'Sudoku with 100 levels across Easy, Medium, Hard, and Expert, with lives, powers, ranks, and XP. Pick a board theme, play the daily puzzle, and build your streak. Your account and progress stay on your device.': 'Easy၊ Medium၊ Hard နှင့် Expert အဆင့် 100 ပါသော Sudoku၊ အသက်များ၊ စွမ်းအားများ၊ အဆင့်များနှင့် XP တို့နှင့်အတူ။ ဘုတ်အပြင်အဆင် ရွေးပါ၊ နေ့စဉ် ပုစ္ဆာကို ကစားပါ၊ သင့်စံချိန်ကို တည်ဆောက်ပါ။ သင့်အကောင့်နှင့် တိုးတက်မှုများသည် သင့်စက်ပေါ်တွင်သာ သိမ်းထားသည်။',
+  'MMK expense tracking with a bank-card style balance that tilts in 3D and changes design as you save. Import Excel, CSV, or KBZPay statements, set savings goals, and scan vouchers. Your money data stays on your device.': 'ဘဏ်ကတ်ပုံစံ လက်ကျန်ဖြင့် ကျပ်ငွေ အသုံးစရိတ် မှတ်တမ်းတင်ခြင်း၊ 3D လှည့်၍ ကြည့်နိုင်ပြီး စုလေလေ ကတ်ဒီဇိုင်း ပြောင်းလေလေ။ Excel၊ CSV သို့မဟုတ် KBZPay စာရင်းများကို သွင်းပါ၊ စုဆောင်းမှု ရည်မှန်းချက်များ သတ်မှတ်ပါ၊ ကူပွန်များကို စကင်န်ဖတ်ပါ။ သင့်ငွေကြောင်း အချက်အလက်များသည် သင့်စက်ပေါ်တွင်သာ ရှိသည်။',
+  'Focus and mindfulness sessions with Pomodoro timers, meditation, breathing exercises, and a calm songs library. Check in with your mood, follow guided grounding, and build a daily streak. Everything runs on your device.': 'Pomodoro အချိန်တိုင်းကိရိယာ၊ တရားထိုင်ခြင်း၊ အသက်ရှုလေ့ကျင့်ခန်းများနှင့် အေးချမ်းသော သီချင်းစာရင်းတို့နှင့်အတူ အာရုံစူးစိုက်မှုနှင့် စိတ်အေးချမ်းမှု အစီအစဉ်များ။ သင့်စိတ်နေစိတ်ထားကို စစ်ဆေးပါ၊ လမ်းညွှန်ထားသော စိတ်တည်ငြိမ်မှု လေ့ကျင့်ခန်းများကို လိုက်လုပ်ပါ၊ နေ့စဉ် စံချိန်ကို တည်ဆောက်ပါ။ အားလုံး သင့်စက်ပေါ်တွင် အလုပ်လုပ်သည်။',
+  'A Block Blast puzzle game with 500 levels: place three pieces at a time and clear rows and columns to reach the target score. The board grows every 20 levels, from 8x8 up to 12x12. Earn XP, unlock board themes, and take the daily challenge.': 'အဆင့် 500 ပါသော Block Blast ပဟေဠိဂိမ်း။ အကွက်သုံးခုကို တစ်ခါတည်း ချပြီး အတန်းနှင့် ကော်လံများကို ရှင်းကာ ပစ်မှတ်အမှတ်ကို ရယူပါ။ ဘုတ်သည် အဆင့် 20 တိုင်းတွင် ကြီးလာပြီး 8x8 မှ 12x12 အထိ ရှိသည်။ XP ရယူပါ၊ ဘုတ်အပြင်အဆင်များ ဖွင့်ပါ၊ နေ့စဉ် စိန်ခေါ်မှုကို ယူပါ။',
   'Navigation now works on iPad and desktop, and the header shows the full name on phones.': 'iPad နှင့် ကွန်ပျူတာတွင် လမ်းညွှန်မှု အလုပ်လုပ်ပြီး ဖုန်းတွင် ခေါင်းစဉ်အမည်အပြည့်အစုံကို ပြသည်။',
   'Navigation on every screen size, so Settings and Card design are always one tap away.': 'မျက်နှာပြင်အရွယ်အစားတိုင်းတွင် လမ်းညွှန်မှု ရှိပြီး Settings နှင့် Card design ကို တစ်ချက်နှိပ်ရုံဖြင့် ရောက်နိုင်သည်။',
   'A cleaner design system, a breathing lotus buddy, and six themes with real personalities.': 'ပိုမိုသန့်ရှင်းသော ဒီဇိုင်းစနစ်၊ အသက်ရှူနေသော ကြာပန်းသူငယ်ချင်းနှင့် ကိုယ်ပိုင်ဟန်ပါသော အပြင်အဆင် 6 ခု။',
@@ -1274,12 +1216,22 @@ function renderFilters() {
     return '<button type="button" class="chip' + (f === activeFilter ? ' on' : '') + '" data-filter="' + esc(f) + '">' + esc(t(f)) + '</button>';
   }).join('');
 }
+/* App icons beside each card logo, exact SVG paths reused from each app. */
+const APP_ICONS = {
+  wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="2"/><path d="M8.8 2.5v19M15.2 2.5v19M2.5 8.8h19M2.5 15.2h19"/><text x="5.7" y="7.6" font-size="5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">5</text><text x="18.3" y="20.2" font-size="5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">3</text></svg>',
+  chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4"/><path d="M12 13V7"/><path d="M17 11V5"/></svg>',
+  lotus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.7 2.7 1.7 5.4 0 8.1-1.7-2.7-1.7-5.4 0-8.1z"/><path d="M8.2 6.8c-1 2.8-0.6 5.4 1.2 7.4 1.2-2.3 1-4.9-1.2-7.4z"/><path d="M15.8 6.8c1 2.8 0.6 5.4-1.2 7.4-1.2-2.3-1-4.9 1.2-7.4z"/><path d="M4.8 11.5c-0.2 2.8 1.2 5.1 3.6 6.3 0.2-2.6-1-4.9-3.6-6.3z"/><path d="M19.2 11.5c0.2 2.8-1.2 5.1-3.6 6.3-0.2-2.6 1-4.9 3.6-6.3z"/><path d="M3.5 18.8c2.5 1.6 5.5 2.4 8.5 2.4s6-0.8 8.5-2.4"/></svg>',
+  blocks: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>'
+};
 function projectCard(p) {
   const foot = p.url
     ? '<a class="btn ghost small" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(t('Open')) + '</a>'
     : '<span class="soon-badge">' + esc(t('Coming soon')) + '</span>';
+  const mark = '<span class="project-mark"><span class="project-logo"><img src="' + esc(p.logo) + '" alt="" loading="lazy"></span>' +
+    (p.icon && APP_ICONS[p.icon] ? '<span class="project-appicon" style="color:' + esc(p.color || '') + '">' + APP_ICONS[p.icon] + '</span>' : '') + '</span>';
   return '<article class="card project-card">' +
-    '<div class="project-top"><span class="project-name">' + esc(p.name) + '</span>' +
+    '<div class="project-top">' + mark + '<span class="project-name">' + esc(p.name) + '</span>' +
     '<span class="tag">' + esc(t(p.cat)) + '</span></div>' +
     '<p class="project-desc">' + esc(t(p.desc)) + '</p>' +
     '<div class="project-foot">' + foot + '</div></article>';
