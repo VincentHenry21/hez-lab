@@ -8,7 +8,7 @@
 /* Apply the saved theme and language before first paint so there is no flash. */
 try { var __hlst = JSON.parse(localStorage.getItem('hez_lab_settings') || '{}'); if (__hlst.theme === 'dark') document.documentElement.classList.add('dark'); if (__hlst.lang === 'my') document.documentElement.lang = 'my'; } catch (e) {}
 </script>
-<meta name="description" content="HEZ:LAB: the development studio of Thit Sar (Henry). Real working web apps, games, shops, and study tools, built mobile-first. Every project in one place.">
+<meta name="description" content="HEZ:LAB: useful tools and happy games to cure boredom, built for your phone. Downloader, Media Player, Fonts, Sudoku, Blocks, Focus, Finance, and more, all in one place.">
 <link rel="icon" type="image/png" href="hez-lab-logo-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,7 +124,6 @@ img, svg { display: block; }
 .maintenance-inner h1 { font-size: 24px; }
 .maintenance-inner p { color: var(--muted); }
 .maintenance-timer { font-family: var(--font-head); font-size: 18px; font-weight: 600; color: var(--ink) !important; }
-.maintenance-timer.checking { color: var(--muted) !important; }
 .lofi { width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow-sm); }
 .lofi-title { font-weight: 700; font-size: 14px; margin-bottom: 8px; text-align: left; }
 .lofi-row { display: flex; align-items: center; gap: 10px; }
@@ -221,6 +220,7 @@ textarea.input { resize: vertical; min-height: 110px; }
   box-shadow: var(--shadow-sm);
 }
 .modal-card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -408,28 +408,39 @@ html.dark .service-ico { color: var(--blue); }
 .footer-links { margin-top: 14px; line-height: 2; }
 .footer-links a { text-decoration: none; font-weight: 600; }
 
-/* ---------- Patch Notes timeline ---------- */
-.pn-timeline { position: relative; margin-left: 8px; padding-left: 24px; border-left: 1px solid var(--line-strong); }
-.pn-item { position: relative; padding-bottom: 24px; }
-.pn-item:last-child { padding-bottom: 0; }
-.pn-dot {
-  position: absolute; left: -30px; top: 5px;
-  width: 11px; height: 11px; border-radius: 50%;
-  background: var(--surface); border: 2px solid var(--muted);
+/* ---------- Patch Notes path ---------- */
+.pp-path { position: relative; padding: 4px 0 0; }
+.pp-path::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: 50%; border-left: 2px dashed var(--line-strong); transform: translateX(-50%); }
+.pp-stop { position: relative; width: 50%; padding: 0 34px 28px 0; }
+.pp-stop:nth-child(even) { margin-left: 50%; padding: 0 0 28px 34px; }
+.pp-stop:last-child { padding-bottom: 0; }
+.pp-mile {
+  position: absolute; top: 2px; right: -15px; z-index: 1;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--surface); border: 2px solid var(--muted); color: var(--muted);
+  font-size: 13px; font-weight: 700; display: grid; place-items: center;
 }
-.pn-item.latest .pn-dot { background: var(--blue); border-color: var(--blue); box-shadow: 0 0 0 4px var(--blue-soft); }
-.pn-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
-.pn-ver { font-family: var(--font-head); font-size: 17px; font-weight: 700; }
-.pn-latest {
+.pp-stop:nth-child(even) .pp-mile { right: auto; left: -15px; }
+.pp-stop.latest .pp-mile { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 0 0 4px var(--blue-soft); }
+.pp-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 14px 16px; }
+.pp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 6px; }
+.pp-ver { font-family: var(--font-head); font-size: 17px; font-weight: 700; }
+.pp-latest {
   font-size: 12px; font-weight: 700; color: #fff;
   background: var(--blue); border-radius: 999px; padding: 2px 9px;
 }
-.pn-date { font-size: 13px; color: var(--muted); }
-.pn-bullets { list-style: none; }
-.pn-bullets li { position: relative; padding-left: 16px; margin-top: 4px; color: var(--muted); }
-.pn-bullets li::before {
+.pp-date { font-size: 13px; color: var(--muted); }
+.pp-bullets { list-style: none; }
+.pp-bullets li { position: relative; padding-left: 16px; margin-top: 4px; color: var(--muted); }
+.pp-bullets li::before {
   content: ""; position: absolute; left: 0; top: 9px;
   width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
+}
+@media (max-width: 767px) {
+  .pp-path::before { left: 15px; }
+  .pp-stop, .pp-stop:nth-child(even) { width: 100%; margin-left: 0; padding: 0 0 24px 46px; }
+  .pp-stop:last-child { padding-bottom: 0; }
+  .pp-mile, .pp-stop:nth-child(even) .pp-mile { left: 0; right: auto; }
 }
 
 /* ---------- Modals and terms gate ---------- */
@@ -446,8 +457,22 @@ html.dark .service-ico { color: var(--blue); }
 .terms-gate-card h2 { font-size: 22px; margin-bottom: 8px; }
 .terms-gate-card p { color: var(--muted); margin-top: 8px; }
 .terms-gate-card .toolbar-row { margin-top: 18px; }
-.wn-list { margin-top: 10px; }
-.wn-list li { margin: 6px 0 6px 18px; color: var(--muted); }
+/* ---------- What's New walkthrough ---------- */
+.wn-walk { text-align: center; padding-top: 6px; }
+.wn-ico {
+  width: 76px; height: 76px; margin: 0 auto 14px; border-radius: 20px;
+  background: var(--blue-soft); color: var(--blue);
+  display: grid; place-items: center;
+}
+.wn-ico svg { width: 40px; height: 40px; }
+.wn-text { font-size: 16px; line-height: 1.55; color: var(--ink); min-height: 50px; }
+.wn-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.wn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); border: 0; padding: 0; cursor: pointer; }
+.wn-dot.on { background: var(--blue); transform: scale(1.25); }
+.wn-foot { justify-content: space-between; }
+.wn-confetti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: var(--radius-lg); }
+.wn-confetti i { position: absolute; top: -12px; display: block; animation: wn-fall 1s ease-in forwards; }
+@keyframes wn-fall { to { transform: translateY(150px) rotate(540deg); opacity: 0; } }
 .terms-body h2 { font-size: 18px; margin: 20px 0 6px; }
 .terms-body h2:first-child { margin-top: 0; }
 .terms-body p { color: var(--muted); margin-top: 6px; }
@@ -498,7 +523,7 @@ html.dark .service-ico { color: var(--blue); }
     <span class="maintenance-tile"><img src="hez-lab-logo.png" alt=""></span>
     <h1 data-i18n="Under maintenance">Under maintenance</h1>
     <p data-i18n="We’re updating HEZ:LAB. We’ll be back soon.">We're updating HEZ:LAB. We'll be back soon.</p>
-    <p class="maintenance-timer" id="maintenanceTimer">Back in about 10:00</p>
+    <p class="maintenance-timer" id="maintenanceTimer">Under maintenance for 00:00:00</p>
     <div class="lofi" id="lofiPlayer">
       <p class="lofi-title" data-i18n="Lofi while you wait">Lofi while you wait</p>
       <div class="lofi-row">
@@ -522,7 +547,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
       <span class="brand-tile"><img src="hez-lab-logo.png" alt="HEZ Lab logo"></span>
       <span>
         <span class="brand-name">HEZ:LAB</span><br>
-        <span class="brand-tag" data-i18n="Real apps, built for your phone.">Real apps, built for your phone.</span>
+        <span class="brand-tag" data-i18n="Tools and games to cure boredom.">Tools and games to cure boredom.</span>
       </span>
     </a>
     <div class="header-spacer"></div>
@@ -544,7 +569,7 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
     <div class="hero">
       <span class="hero-tile"><img src="hez-lab-logo.png" alt="HEZ Lab logo"></span>
       <h1>HEZ:LAB</h1>
-      <p class="hero-tag" data-i18n="Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.">Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.</p>
+      <p class="hero-tag" data-i18n="Useful tools and happy games to cure boredom, right on your phone.">Useful tools and happy games to cure boredom, right on your phone.</p>
       <div class="hero-actions">
         <a class="btn" href="#projects" id="browseBtn" data-i18n="Browse projects">Browse projects</a>
         <button class="btn ghost" type="button" id="heroRequestBtn" data-i18n="Request an app">Request an app</button>
@@ -560,8 +585,8 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
     <div class="section" id="aboutSection">
       <div class="section-head"><h2 data-i18n="What is HEZ Lab">What is HEZ Lab</h2></div>
       <div class="card about-card">
-        <p data-i18n="HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.">HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.</p>
-        <p data-i18n="Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.">Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.</p>
+        <p data-i18n="HEZ Lab is the studio of Thit Sar, also known as Henry. He builds things to cure boredom: tools that help you get things done, and games that happily eat your time.">HEZ Lab is the studio of Thit Sar, also known as Henry. He builds things to cure boredom: tools that help you get things done, and games that happily eat your time.</p>
+        <p data-i18n="On the useful side: Downloader, Media Player, Fonts, PDF Viewer, Notes, and Finance. On the fun side: Sudoku and Blocks to lose track of time, and Focus when you need something calm. Everything here opens in your browser, no install needed.">On the useful side: Downloader, Media Player, Fonts, PDF Viewer, Notes, and Finance. On the fun side: Sudoku and Blocks to lose track of time, and Focus when you need something calm. Everything here opens in your browser, no install needed.</p>
       </div>
     </div>
 
@@ -732,10 +757,17 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 <div id="whatsNewModal" class="wn-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wnTitleText">
   <div class="modal-card">
     <h2 id="wnTitleText"></h2>
-    <ul class="wn-list" id="wnList"></ul>
-    <div class="toolbar-row" style="margin-top: 18px;">
-      <button class="btn" type="button" id="wnCloseBtn" data-i18n="Got it">Got it</button>
+    <div class="wn-walk" id="wnWalk">
+      <div class="wn-ico" id="wnIco" aria-hidden="true"></div>
+      <p class="wn-text" id="wnText"></p>
+      <div class="wn-dots" id="wnDots"></div>
     </div>
+    <div class="toolbar-row wn-foot" style="margin-top: 18px;">
+      <button class="btn ghost" type="button" id="wnBackBtn">Back</button>
+      <button class="btn" type="button" id="wnNextBtn">Next</button>
+      <button class="btn ghost" type="button" id="wnSkipBtn">Skip</button>
+    </div>
+    <div class="wn-confetti" id="wnConfetti" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -763,11 +795,16 @@ setTimeout(function () { var el = document.getElementById('bootLoader'); if (el)
 'use strict';
 /* Rule for future updates: bump APP_VERSION on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
 /* Version rule: bump the version on every deployment, patch for fixes, minor for features, and add a WHATS_NEW entry each time. */
-const APP_VERSION = '1.0.4';
+const APP_VERSION = '1.0.5';
 const TERMS_VERSION = '1.0';
 /* Maintenance mode: set MAINTENANCE = true and deploy to show maintenance during an update, then deploy the new version with MAINTENANCE = false to go live. */
 const MAINTENANCE = false;
 const WHATS_NEW = {
+  '1.0.5': [
+    'What’s New is now interactive: tap through each change, one card at a time.',
+    'New introduction: HEZ:LAB as useful tools and happy games to cure boredom.',
+    'Maintenance screen now shows a stopwatch counting up, instead of a countdown.'
+  ],
   '1.0.4': [
     'Launch feed is now a timeline: a dot per update, with the latest launch marked.'
   ],
@@ -793,6 +830,7 @@ const WHATS_NEW = {
 };
 /* Patch Notes dates, one per version in WHATS_NEW. Newest version is listed first in the Patch Notes view. */
 const PATCH_DATES = {
+  '1.0.5': '10 Dec 2026',
   '1.0.4': '10 Dec 2026',
   '1.0.3': '10 Dec 2026',
   '1.0.2': '10 Dec 2026',
@@ -814,7 +852,8 @@ const PROJECTS = [
   { name: 'NES:Sudoku', url: 'https://nes-sudoku.vercel.app', cat: 'Games', logo: 'logo-lavender.png', icon: 'grid', color: '#5b4e8f', desc: 'Sudoku with infinite levels across Easy, Medium, Hard, and Expert, with lives, powers, ranks, and XP. Jump to any level, pick a board theme, play the daily puzzle, and build your streak. Your account and progress stay on your device.' },
   { name: 'NES Finance', url: 'https://nes-finance.vercel.app', cat: 'Finance', logo: 'logo-green.png', icon: 'chart', color: '#16a34a', desc: 'MMK expense tracking with a bank-card style balance that tilts in 3D and changes design as you save. Import Excel, CSV, or KBZPay statements, set savings goals, and scan vouchers. Your money data stays on your device.' },
   { name: 'NES:Focus', url: 'https://nes-focus.vercel.app', cat: 'Mindfulness', logo: 'logo-pink.png', icon: 'lotus', color: '#ec4899', desc: 'Focus and mindfulness sessions with Pomodoro timers, meditation, breathing exercises, and a calm songs library where every song shows its title and artist cleanly. Check in with your mood, follow guided grounding, and build a daily streak. Everything runs on your device.' },
-  { name: 'NES:Blocks', url: 'https://nes-blocks.vercel.app', cat: 'Games', logo: 'logo-orange.png', icon: 'blocks', color: '#f97316', desc: 'A Block Blast puzzle game with infinite levels: place three pieces at a time and clear rows and columns to reach the target score. From level 21 the game gets harder, with faster-rising targets, a board that grows every 15 levels, and trickier pieces. Earn XP, unlock board themes, and take the daily challenge.' }
+  { name: 'NES:Blocks', url: 'https://nes-blocks.vercel.app', cat: 'Games', logo: 'logo-orange.png', icon: 'blocks', color: '#f97316', desc: 'A Block Blast puzzle game with infinite levels: place three pieces at a time and clear rows and columns to reach the target score. From level 21 the game gets harder, with faster-rising targets, a board that grows every 15 levels, and trickier pieces. Earn XP, unlock board themes, and take the daily challenge.' },
+  { name: 'NES:Chess', cat: 'Games', logo: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%3E%3Cpath%20fill%3D%22%23111827%22%20d%3D%22M14%2018%20L18%208%20L20%204%20L23%208%20L26%207%20L30%2013%20L32%2020%20L33%2035%20L22%2035%20L20%2027%20L16%2023%20L14%2018%20Z%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2240%22%20width%3D%2232%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23111827%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2235%22%20width%3D%2224%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%23111827%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2213%22%20r%3D%221.8%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E', icon: 'knight', color: '#111827', desc: 'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.' }
 ];
 const FILTERS = ['All', 'Shop', 'Tools', 'Games', 'Finance', 'Mindfulness'];
 
@@ -856,14 +895,14 @@ const COOKIES_SECTIONS = [
 
 /* ---------------- i18n ---------------- */
 const I18N_EN = {
-  'Real apps, built for your phone.': 'Real apps, built for your phone.',
-  'Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.': 'Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.',
+  'Tools and games to cure boredom.': 'Tools and games to cure boredom.',
+  'Useful tools and happy games to cure boredom, right on your phone.': 'Useful tools and happy games to cure boredom, right on your phone.',
   'Browse projects': 'Browse projects',
   'Request an app': 'Request an app',
   'New app launches': 'New app launches',
   'What is HEZ Lab': 'What is HEZ Lab',
-  'HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.': 'HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.',
-  'Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.': 'Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.',
+  'HEZ Lab is the studio of Thit Sar, also known as Henry. He builds things to cure boredom: tools that help you get things done, and games that happily eat your time.': 'HEZ Lab is the studio of Thit Sar, also known as Henry. He builds things to cure boredom: tools that help you get things done, and games that happily eat your time.',
+  'On the useful side: Downloader, Media Player, Fonts, PDF Viewer, Notes, and Finance. On the fun side: Sudoku and Blocks to lose track of time, and Focus when you need something calm. Everything here opens in your browser, no install needed.': 'On the useful side: Downloader, Media Player, Fonts, PDF Viewer, Notes, and Finance. On the fun side: Sudoku and Blocks to lose track of time, and Focus when you need something calm. Everything here opens in your browser, no install needed.',
   'Projects': 'Projects',
   'Services': 'Services',
   'Support': 'Support',
@@ -916,8 +955,11 @@ const I18N_EN = {
   'Review terms': 'Review terms',
   'Under maintenance': 'Under maintenance',
   'We\u2019re updating HEZ:LAB. We\u2019ll be back soon.': 'We\u2019re updating HEZ:LAB. We\u2019ll be back soon.',
-  'Back in about': 'Back in about',
-  'Almost done, checking...': 'Almost done, checking...',
+  'Under maintenance for': 'Under maintenance for',
+  'Next': 'Next',
+  'Back': 'Back',
+  'Skip': 'Skip',
+  'Change': 'Change',
   'Lofi while you wait': 'Lofi while you wait',
   'Music unavailable right now': 'Music unavailable right now',
   'Open': 'Open',
@@ -945,6 +987,10 @@ const I18N_EN = {
   'Launch feed updated: NES:Sudoku v1.2.0 with infinite levels and NES:Focus v1.1.2 with the Calm songs fix.': 'Launch feed updated: NES:Sudoku v1.2.0 with infinite levels and NES:Focus v1.1.2 with the Calm songs fix.',
   'Sudoku and Focus cards now describe the new versions.': 'Sudoku and Focus cards now describe the new versions.',
   'Launch feed is now a timeline: a dot per update, with the latest launch marked.': 'Launch feed is now a timeline: a dot per update, with the latest launch marked.',
+  'What’s New is now interactive: tap through each change, one card at a time.': 'What’s New is now interactive: tap through each change, one card at a time.',
+  'New introduction: HEZ:LAB as useful tools and happy games to cure boredom.': 'New introduction: HEZ:LAB as useful tools and happy games to cure boredom.',
+  'Maintenance screen now shows a stopwatch counting up, instead of a countdown.': 'Maintenance screen now shows a stopwatch counting up, instead of a countdown.',
+  'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.': 'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.',
   'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.': 'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.',
   'NES:Blocks card now describes infinite levels and the harder game.': 'NES:Blocks card now describes infinite levels and the harder game.',
   'Infinite levels now, with a paged level list, jump to any level, and try-app prompts on the win screen.': 'Infinite levels now, with a paged level list, jump to any level, and try-app prompts on the win screen.',
@@ -992,14 +1038,14 @@ const I18N_EN = {
 };
 
 const I18N_MY = {
-  'Real apps, built for your phone.': 'သင့်ဖုန်းအတွက် တည်ဆောက်ထားသော အစစ်အမှန် အက်ပ်များ။',
-  'Real apps, games, and shops. Built for the phone in your hand, and every feature genuinely works.': 'အစစ်အမှန် အက်ပ်များ၊ ဂိမ်းများနှင့် ဆိုင်များ။ သင့်လက်ထဲက ဖုန်းအတွက် တည်ဆောက်ထားပြီး အင်္ဂါရပ်တိုင်းက အမှန်တကယ် အလုပ်လုပ်သည်။',
+  'Tools and games to cure boredom.': 'ပျင်းရိခြင်းကို ကုစားပေးမည့် ကိရိယာများနှင့် ဂိမ်းများ။',
+  'Useful tools and happy games to cure boredom, right on your phone.': 'ပျင်းရိခြင်းကို ကုစားပေးမည့် အသုံးဝင်သော ကိရိယာများနှင့် ပျော်စရာဂိမ်းများ၊ သင့်ဖုန်းပေါ်တွင်။',
   'Browse projects': 'ပရောဂျက်များ ကြည့်ရှုရန်',
   'Request an app': 'အက်ပ်တစ်ခု တောင်းဆိုရန်',
   'New app launches': 'အက်ပ်အသစ်များ',
   'What is HEZ Lab': 'HEZ Lab ဆိုတာဘာလဲ',
-  'HEZ Lab is the development studio of Thit Sar, also known as Henry. He builds real working web apps, games, online shops, and study tools, mobile-first, with no mockups.': 'HEZ Lab သည် Thit Sar (Henry) ၏ ဆော့ဖ်ဝဲလ်စတူဒီယို ဖြစ်သည်။ သူသည် အစစ်အမှန် အလုပ်လုပ်သော ဝဘ်အက်ပ်များ၊ ဂိမ်းများ၊ အွန်လိုင်းဆိုင်များနှင့် လေ့လာရေးကိရိယာများကို မိုဘိုင်းဦးစားပေးဖြင့် တည်ဆောက်သည်။',
-  'Every project on this page is a real site you can open and use today. If a feature is listed, it works. If it is not ready yet, it says coming soon.': 'ဤစာမျက်နှာပေါ်က ပရောဂျက်တိုင်းသည် ယနေ့ဖွင့်၍ သုံးနိုင်သော အစစ်အမှန် ဆိုက်များ ဖြစ်သည်။ အင်္ဂါရပ်တစ်ခုကို ဖော်ပြထားလျှင် ၎င်းအလုပ်လုပ်သည်။ မပြင်ဆင်ရသေးလျှင် မကြာမီ လာမည်ဟု ဖော်ပြထားသည်။',
+  'HEZ Lab is the studio of Thit Sar, also known as Henry. He builds things to cure boredom: tools that help you get things done, and games that happily eat your time.': 'HEZ Lab သည် Thit Sar (Henry) ၏ စတူဒီယို ဖြစ်သည်။ ပျင်းရိခြင်းကို ကုစားရန် အရာများကို သူတည်ဆောက်သည်: အလုပ်ပြီးမြောက်စေသော ကိရိယာများနှင့် သင့်အချိန်ကို ပျော်ပျော်ရွှင်ရွှင် စားသုံးသော ဂိမ်းများ။',
+  'On the useful side: Downloader, Media Player, Fonts, PDF Viewer, Notes, and Finance. On the fun side: Sudoku and Blocks to lose track of time, and Focus when you need something calm. Everything here opens in your browser, no install needed.': 'အသုံးဝင်သောဘက်တွင် Downloader, Media Player, Fonts, PDF Viewer, Notes နှင့် Finance တို့ ရှိသည်။ ပျော်စရာဘက်တွင် အချိန်ကုန်သွားစေမည့် Sudoku နှင့် Blocks တို့ ရှိပြီး၊ စိတ်အေးချမ်းဖို့ လိုအပ်လျှင် Focus ရှိသည်။ ဤနေရာရှိ အရာအားလုံးကို သင့်ဘရောက်ဆာတွင် ဖွင့်၍ သုံးနိုင်သည်၊ ထည့်သွင်းရန် မလိုပါ။',
   'Projects': 'ပရောဂျက်များ',
   'Services': 'ဝန်ဆောင်မှုများ',
   'Support': 'အကူအညီ',
@@ -1052,8 +1098,11 @@ const I18N_MY = {
   'Review terms': 'စည်းကမ်းချက်များ ပြန်ကြည့်ရန်',
   'Under maintenance': 'ပြုပြင်နေပါသည်',
   'We\u2019re updating HEZ:LAB. We\u2019ll be back soon.': 'HEZ:LAB ကို အဆင့်မြှင့်နေပါသည်။ မကြာမီ ပြန်လာပါမည်။',
-  'Back in about': 'ပြန်လာရန် ခန့်မှန်းခြေ',
-  'Almost done, checking...': 'ပြီးခါနီးပါပြီ၊ စစ်ဆေးနေပါသည်...',
+  'Under maintenance for': 'ပြုပြင်နေသည်မှာ',
+  'Next': 'နောက်တစ်ခု',
+  'Back': 'အရင်',
+  'Skip': 'ကျော်သွားပါ',
+  'Change': 'ပြောင်းလဲမှု',
   'Lofi while you wait': 'စောင့်နေစဉ် Lofi နားထောင်ပါ',
   'Music unavailable right now': 'ယခုအချိန် ဂီတမရနိုင်ပါ',
   'Open': 'ဖွင့်ရန်',
@@ -1081,6 +1130,10 @@ const I18N_MY = {
   'Launch feed updated: NES:Sudoku v1.2.0 with infinite levels and NES:Focus v1.1.2 with the Calm songs fix.': 'ထုတ်ဝေမှု စာရင်းကို အပ်ဒိတ်လုပ်ထားသည်။ NES:Sudoku v1.2.0 တွင် အဆင့် အကန့်အသတ်မရှိ ပါဝင်ပြီး NES:Focus v1.1.2 တွင် Calm songs ပြင်ဆင်မှု ပါဝင်သည်။',
   'Sudoku and Focus cards now describe the new versions.': 'Sudoku နှင့် Focus ကတ်များတွင် ဗားရှင်းအသစ်များကို ဖော်ပြထားသည်။',
   'Launch feed is now a timeline: a dot per update, with the latest launch marked.': 'ထုတ်ဝေမှု စာရင်းကို timeline ပုံစံဖြင့် ပြသထားသည်။ အပ်ဒိတ်တစ်ခုချင်းစီတွင် အစက်ပါဝင်ပြီး အသစ်ဆုံး ထုတ်ဝေမှုကို အမှတ်အသားပြုထားသည်။',
+  'What’s New is now interactive: tap through each change, one card at a time.': 'What’s New ကို အပြန်အလှန် ပြုလုပ်နိုင်ပြီ: ပြောင်းလဲမှုတစ်ခုချင်းစီကို ကတ်တစ်ခုချင်းစီ နှိပ်ကြည့်ပါ။',
+  'New introduction: HEZ:LAB as useful tools and happy games to cure boredom.': 'မိတ်ဆက်အသစ်: HEZ:LAB ကို ပျင်းရိခြင်းကို ကုစားပေးမည့် အသုံးဝင်သော ကိရိယာများနှင့် ပျော်စရာဂိမ်းများအဖြစ်။',
+  'Maintenance screen now shows a stopwatch counting up, instead of a countdown.': 'ပြုပြင်နေစဉ် မျက်နှာပြင်တွင် နောက်ပြန်ရေတွက်ခြင်းအစား အချိန်ရေတွက်တက်နေသော နာရီကို ပြသထားသည်။',
+  'Chess in black and white, with full rules: check, checkmate, castling, and every legal move. Play against a bot, or share a code and play a friend online. Lessons by level take you from your first moves to real strategy.': 'အဖြူနှင့် အမည်း စစ်တုရင်၊ စည်းမျဉ်းအပြည့်အစုံနှင့်: စစ်၊ စစ်အောင်ခြင်း၊ ရဲဘုရင်လဲလှယ်ခြင်းနှင့် တရားဝင်ရွေ့လျားမှုတိုင်း။ ဘော့နှင့် ကစားပါ၊ သို့မဟုတ် ကုဒ်တစ်ခုမျှဝေပြီး သူငယ်ချင်းနှင့် အွန်လိုင်း ကစားပါ။ အဆင့်အလိုက် သင်ခန်းစာများက သင့်ပထမဆုံး ရွေ့လျားမှုမှ အစစ်အမှန် ဗျူဟာအထိ ပို့ဆောင်ပေးသည်။',
   'Launch feed updated: NES:Blocks v1.1.0 with infinite levels and a harder curve from level 21.': 'ထုတ်ဝေမှု စာရင်းကို အပ်ဒိတ်လုပ်ထားသည်။ NES:Blocks v1.1.0 တွင် အဆင့် အကန့်အသတ်မရှိ ပါဝင်ပြီး အဆင့် 21 မှ စ၍ ပိုခက်သော ကစားဟန်ပါဝင်သည်။',
   'NES:Blocks card now describes infinite levels and the harder game.': 'NES:Blocks ကတ်တွင် အဆင့် အကန့်အသတ်မရှိ ပါဝင်မှုနှင့် ပိုခက်သော ဂိမ်းအကြောင်းကို ဖော်ပြထားသည်။',
   'Infinite levels now, with a paged level list, jump to any level, and try-app prompts on the win screen.': 'အဆင့် အကန့်အသတ်မရှိ ဖြစ်သွားပါပြီ၊ စာမျက်နှာခွဲထားသော အဆင့်စာရင်းနှင့် မည်သည့်အဆင့်သို့မဆို ခုန်သွားနိုင်ပြီး အနိုင်ရသည့် မျက်နှာပြင်တွင် အခြား အက်ပ်များကို စမ်းသုံးရန် အကြံပြုချက်များ ပါဝင်သည်။',
@@ -1172,6 +1225,13 @@ function applyLang(lang, forMaintenanceOnly) {
     renderTerms();
     renderCookies();
     renderCoffees();
+    /* If the What's New walkthrough is open, re-render the current card
+       in the new language, including its title. */
+    if (typeof wnItems !== 'undefined' && wnItems.length && !$('#whatsNewModal').classList.contains('hidden')) {
+      const wnTitle = $('#wnTitleText');
+      if (wnTitle) wnTitle.textContent = 'HEZ:LAB v' + wnItems[0].ver + ' · ' + t('What\u2019s New');
+      renderWnCard();
+    }
   }
   saveSettingsNow();
 }
@@ -1267,7 +1327,8 @@ const APP_ICONS = {
   grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="2"/><path d="M8.8 2.5v19M15.2 2.5v19M2.5 8.8h19M2.5 15.2h19"/><text x="5.7" y="7.6" font-size="5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">5</text><text x="18.3" y="20.2" font-size="5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">3</text></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v-4"/><path d="M12 13V7"/><path d="M17 11V5"/></svg>',
   lotus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1.7 2.7 1.7 5.4 0 8.1-1.7-2.7-1.7-5.4 0-8.1z"/><path d="M8.2 6.8c-1 2.8-0.6 5.4 1.2 7.4 1.2-2.3 1-4.9-1.2-7.4z"/><path d="M15.8 6.8c1 2.8 0.6 5.4-1.2 7.4-1.2-2.3-1-4.9 1.2-7.4z"/><path d="M4.8 11.5c-0.2 2.8 1.2 5.1 3.6 6.3 0.2-2.6-1-4.9-3.6-6.3z"/><path d="M19.2 11.5c0.2 2.8-1.2 5.1-3.6 6.3-0.2-2.6 1-4.9 3.6-6.3z"/><path d="M3.5 18.8c2.5 1.6 5.5 2.4 8.5 2.4s6-0.8 8.5-2.4"/></svg>',
-  blocks: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>'
+  blocks: '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>',
+  knight: '<svg viewBox="0 0 48 48" fill="currentColor" stroke="none" aria-hidden="true"><path d="M14 18 L18 8 L20 4 L23 8 L26 7 L30 13 L32 20 L33 35 L22 35 L20 27 L16 23 L14 18 Z"/><rect x="8" y="40" width="32" height="4" rx="2"/><rect x="12" y="35" width="24" height="4" rx="2"/><circle cx="20" cy="13" r="1.8" fill="#fff"/></svg>'
 };
 function projectCard(p) {
   const foot = p.url
@@ -1319,14 +1380,14 @@ function renderPatchNotes() {
   const el = $('#patchNotesList');
   if (!el) return;
   const vers = Object.keys(WHATS_NEW).sort(function (a, b) { return b.localeCompare(a, undefined, { numeric: true }); });
-  el.innerHTML = '<div class="pn-timeline">' + vers.map(function (v, i) {
-    return '<div class="pn-item' + (i === 0 ? ' latest' : '') + '">' +
-      '<span class="pn-dot" aria-hidden="true"></span>' +
-      '<div class="pn-head"><span class="pn-ver">v' + esc(v) + '</span>' +
-      (i === 0 ? '<span class="pn-latest">' + esc(t('Latest')) + '</span>' : '') +
-      '<span class="pn-date">' + esc(PATCH_DATES[v] || '') + '</span></div>' +
-      '<ul class="pn-bullets">' +
-      (WHATS_NEW[v] || []).map(function (b) { return '<li>' + esc(t(b)) + '</li>'; }).join('') + '</ul></div>';
+  el.innerHTML = '<div class="pp-path">' + vers.map(function (v, i) {
+    return '<div class="pp-stop' + (i === 0 ? ' latest' : '') + '">' +
+      '<span class="pp-mile" aria-hidden="true">' + (i + 1) + '</span>' +
+      '<div class="pp-card"><div class="pp-head"><span class="pp-ver">v' + esc(v) + '</span>' +
+      (i === 0 ? '<span class="pp-latest">' + esc(t('Latest')) + '</span>' : '') +
+      '<span class="pp-date">' + esc(PATCH_DATES[v] || '') + '</span></div>' +
+      '<ul class="pp-bullets">' +
+      (WHATS_NEW[v] || []).map(function (b) { return '<li>' + esc(t(b)) + '</li>'; }).join('') + '</ul></div></div>';
   }).join('') + '</div>';
 }
 function renderVersion() {
@@ -1353,15 +1414,77 @@ function route() {
   }
 }
 
-/* ---------------- What's New ---------------- */
+/* ---------------- What's New (interactive walkthrough) ---------------- */
+const WN_ICONS = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a4 4 0 0 0 0-8H9a4 4 0 0 1 0-8h8"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8s-4.5.2-4.5-2.5C7.5 3 10 3 12 8zm0 0s4.5.2 4.5-2.5C16.5 3 14 3 12 8z"/></svg>'
+];
+const WN_COLORS = ['#1d4ed8', '#f59e0b', '#ec4899', '#16a34a', '#8b7bc7', '#dc2626'];
+let wnItems = [], wnIdx = 0, wnConfettiDone = false;
 function openWhatsNew(vers) {
   const list = vers && vers.length ? vers : [APP_VERSION];
+  wnItems = [];
+  list.forEach(function (v) { (WHATS_NEW[v] || []).forEach(function (b) { wnItems.push({ ver: v, text: b }); }); });
+  if (!wnItems.length) wnItems = [{ ver: APP_VERSION, text: '' }];
+  wnIdx = 0; wnConfettiDone = false;
   const title = $('#wnTitleText');
   if (title) title.textContent = 'HEZ:LAB v' + list[0] + ' · ' + t('What\u2019s New');
-  const ul = $('#wnList');
-  if (ul) ul.innerHTML = list.map(function (v) { return (WHATS_NEW[v] || []).map(function (b) { return '<li>' + esc(t(b)) + '</li>'; }).join(''); }).join('');
+  renderWnCard();
   const modal = $('#whatsNewModal');
   if (modal) modal.classList.remove('hidden');
+}
+function renderWnCard() {
+  const item = wnItems[wnIdx] || { ver: APP_VERSION, text: '' };
+  const ico = $('#wnIco');
+  if (ico) {
+    ico.innerHTML = WN_ICONS[wnIdx % WN_ICONS.length];
+    ico.style.color = WN_COLORS[wnIdx % WN_COLORS.length];
+  }
+  const tx = $('#wnText');
+  if (tx) tx.textContent = t(item.text);
+  const dots = $('#wnDots');
+  if (dots) {
+    dots.innerHTML = wnItems.map(function (_, i) {
+      return '<button type="button" class="wn-dot' + (i === wnIdx ? ' on' : '') + '" data-wn-dot="' + i + '" aria-label="' + esc(t('Change')) + ' ' + (i + 1) + '"></button>';
+    }).join('');
+  }
+  const back = $('#wnBackBtn');
+  if (back) { back.style.visibility = wnIdx > 0 ? 'visible' : 'hidden'; back.textContent = t('Back'); }
+  const next = $('#wnNextBtn');
+  if (next) next.textContent = wnIdx === wnItems.length - 1 ? t('Got it') : t('Next');
+  const skip = $('#wnSkipBtn');
+  if (skip) skip.textContent = t('Skip');
+  if (wnIdx === wnItems.length - 1 && !wnConfettiDone) { wnConfettiDone = true; wnConfetti(); }
+}
+function wnNext() {
+  if (wnIdx >= wnItems.length - 1) { closeWhatsNew(); return; }
+  wnIdx++;
+  renderWnCard();
+}
+function wnBack() {
+  if (wnIdx > 0) { wnIdx--; renderWnCard(); }
+}
+function wnSkip() { closeWhatsNew(); }
+function wnConfetti() {
+  const wrap = $('#wnConfetti');
+  if (!wrap) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  wrap.innerHTML = '';
+  for (let i = 0; i < 26; i++) {
+    const p = document.createElement('i');
+    const size = 6 + Math.floor(Math.random() * 5);
+    p.style.left = Math.floor(Math.random() * 96) + '%';
+    p.style.width = size + 'px';
+    p.style.height = Math.round(size * 0.6) + 'px';
+    p.style.background = WN_COLORS[i % WN_COLORS.length];
+    p.style.animationDelay = (Math.random() * 0.2).toFixed(2) + 's';
+    p.style.animationDuration = (0.7 + Math.random() * 0.5).toFixed(2) + 's';
+    p.style.transform = 'rotate(' + Math.floor(Math.random() * 360) + 'deg)';
+    wrap.appendChild(p);
+  }
+  setTimeout(function () { wrap.innerHTML = ''; }, 1600);
 }
 function closeWhatsNew() {
   const modal = $('#whatsNewModal');
@@ -1474,25 +1597,28 @@ function submitCoffee(e) {
   }, 1800);
 }
 
-/* ---------------- Maintenance timer ---------------- */
-function startMaintenanceTimer() {
+/* ---------------- Maintenance stopwatch ---------------- */
+const MAINT_SINCE_KEY = 'hez_lab_maintenance_since';
+function startMaintenanceStopwatch() {
   const el = $('#maintenanceTimer');
   if (!el) return;
-  let left = 600, iv = null;
+  let since = NaN;
+  try { since = parseInt(localStorage.getItem(MAINT_SINCE_KEY) || '', 10); } catch (e) {}
+  if (!since || isNaN(since)) {
+    since = Date.now();
+    try { localStorage.setItem(MAINT_SINCE_KEY, String(since)); } catch (e) {}
+  }
+  const pad = function (n) { return String(n).padStart(2, '0'); };
   const tick = function () {
-    if (left <= 0) {
-      el.textContent = t('Almost done, checking...');
-      el.classList.add('checking');
-      clearInterval(iv);
-      setTimeout(function () { location.reload(); }, 3000);
-      return;
-    }
-    const m = Math.floor(left / 60), s = left % 60;
-    el.textContent = t('Back in about') + ' ' + m + ':' + String(s).padStart(2, '0');
-    left--;
+    const secs = Math.max(0, Math.floor((Date.now() - since) / 1000));
+    const h = Math.floor(secs / 3600), m = Math.floor(secs % 3600 / 60), s = secs % 60;
+    el.textContent = t('Under maintenance for') + ' ' + pad(h) + ':' + pad(m) + ':' + pad(s);
   };
   tick();
-  iv = setInterval(tick, 1000);
+  setInterval(tick, 1000);
+  /* Reload every 5 minutes to check whether maintenance is over. The
+     stopwatch keeps counting from the stored start time after reload. */
+  setTimeout(function () { location.reload(); }, 5 * 60 * 1000);
 }
 
 /* ---------------- Lofi while you wait (maintenance screen) ---------------- */
@@ -1546,10 +1672,12 @@ function init() {
   if (MAINTENANCE) {
     const ms = $('#maintenanceScreen');
     if (ms) { ms.classList.remove('hidden'); ms.setAttribute('aria-hidden', 'false'); }
-    startMaintenanceTimer();
+    startMaintenanceStopwatch();
     initLofi();
     return;
   }
+  /* Live again: clear the stored maintenance start time. */
+  try { localStorage.removeItem(MAINT_SINCE_KEY); } catch (e) {}
   route();
   window.addEventListener('hashchange', route);
   $('#themeBtn').addEventListener('click', function () {
@@ -1575,7 +1703,15 @@ function init() {
   $('#heroRequestBtn').addEventListener('click', function () { openContact(true); });
   $('#contactForm').addEventListener('submit', sendContact);
   $('#whatsNewLink').addEventListener('click', function (e) { e.preventDefault(); openWhatsNew([APP_VERSION]); });
-  $('#wnCloseBtn').addEventListener('click', closeWhatsNew);
+  $('#wnNextBtn').addEventListener('click', wnNext);
+  $('#wnBackBtn').addEventListener('click', wnBack);
+  $('#wnSkipBtn').addEventListener('click', wnSkip);
+  $('#wnDots').addEventListener('click', function (e) {
+    const d = e.target.closest('[data-wn-dot]');
+    if (!d) return;
+    wnIdx = parseInt(d.getAttribute('data-wn-dot'), 10) || 0;
+    renderWnCard();
+  });
   $('#whatsNewModal').addEventListener('click', function (e) { if (e.target === this) closeWhatsNew(); });
   $('#termsGateAgree').addEventListener('click', acceptTerms);
   $('#termsGateDecline').addEventListener('click', function () {
